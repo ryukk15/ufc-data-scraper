@@ -13,7 +13,7 @@ The shared fight_id column connects fights to odds and future props.
 
 import re
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -34,6 +34,10 @@ EVENT_COLUMNS = [
     "event_name",
     "event_type",
     "event_date",
+    "card_start_datetime",
+    "card_start_source",
+    "main_card_start_datetime",
+    "main_card_start_timestamp",
     "venue",
     "city",
     "state_or_country",
@@ -188,6 +192,48 @@ def timestamp_to_date(timestamp):
     return datetime.fromtimestamp(int(timestamp)).strftime("%Y-%m-%d")
 
 
+def timestamp_to_datetime_utc(timestamp):
+    """Convert UFC's Unix timestamp into an ISO UTC datetime."""
+    if not timestamp:
+        return ""
+
+    try:
+        value = int(timestamp)
+    except ValueError:
+        return ""
+
+    return datetime.fromtimestamp(value, timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def estimate_card_start_datetime(main_card_timestamp, fight_rows):
+    """
+    Estimate the full card start from UFC's main-card timestamp.
+
+    UFC exposes the main-card timestamp on the events listing. Until the source
+    exposes exact prelim timing, this gives OCTANT a better anchor than a fixed
+    6/8/10 PM assumption.
+    """
+    if not main_card_timestamp:
+        return "", ""
+
+    try:
+        card_start = datetime.fromtimestamp(int(main_card_timestamp), timezone.utc)
+    except ValueError:
+        return "", ""
+
+    card_sections = {clean_text(fight.get("card_section", "")).lower() for fight in fight_rows}
+
+    if any("early prelim" in section for section in card_sections):
+        card_start -= timedelta(hours=4)
+        return card_start.isoformat().replace("+00:00", "Z"), "estimated_main_card_minus_4h"
+
+    if any("prelim" in section for section in card_sections):
+        card_start -= timedelta(hours=2)
+        return card_start.isoformat().replace("+00:00", "Z"), "estimated_main_card_minus_2h"
+
+    return card_start.isoformat().replace("+00:00", "Z"), "main_card_timestamp"
+
+
 def parse_upcoming_event_cards(events_html):
     """
     Read UFC.com/events and return the next event links.
@@ -252,6 +298,8 @@ def parse_upcoming_event_cards(events_html):
             {
                 "event_url": event_url,
                 "event_date": timestamp_to_date(timestamp),
+                "main_card_start_datetime": timestamp_to_datetime_utc(timestamp),
+                "main_card_start_timestamp": timestamp,
                 "venue": venue,
                 "city": city,
                 "state_or_country": state_or_country,
@@ -400,12 +448,20 @@ def make_event_row(event_card, event_name, event_id, fight_rows, last_updated):
     """Build one row for events.csv."""
     main_event = fight_rows[0] if fight_rows else {}
     co_main_event = fight_rows[1] if len(fight_rows) > 1 else {}
+    card_start_datetime, card_start_source = estimate_card_start_datetime(
+        event_card.get("main_card_start_timestamp", ""),
+        fight_rows,
+    )
 
     return {
         "event_id": event_id,
         "event_name": event_name,
         "event_type": get_event_type(event_name),
         "event_date": event_card["event_date"],
+        "card_start_datetime": card_start_datetime,
+        "card_start_source": card_start_source,
+        "main_card_start_datetime": event_card["main_card_start_datetime"],
+        "main_card_start_timestamp": event_card["main_card_start_timestamp"],
         "venue": event_card["venue"],
         "city": event_card["city"],
         "state_or_country": event_card["state_or_country"],
