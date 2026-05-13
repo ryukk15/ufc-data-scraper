@@ -1,6 +1,6 @@
 # OCTANT Style Clash Output Review
 
-Generated: 2026-05-12 02:18:34
+Generated: 2026-05-13 00:46:37
 
 ## Event
 
@@ -15,21 +15,21 @@ Generated: 2026-05-12 02:18:34
 | Field | Output |
 |---|---|
 | Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_arnold_allen_melquizael_costa |
-| Style Clash Score | 5.2 / 10 |
-| Style Clash Label | HIGH CLASH |
-| Style Contrast Type | Balanced MMA vs Specialist |
-| Confidence | 6 / 10 |
+| Style Clash Score | 4 / 10 |
+| Style Clash Label | MODERATE CLASH |
+| Style Contrast Type | Unknown / Low Data |
+| Confidence | 5 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
 | Arnold Allen | MMA Generalist | Technical Boxer |
-| Melquizael Costa | Pressure Finisher | MMA Generalist |
+| Melquizael Costa | MMA Generalist | Unknown / Low Data |
 
 ### Style Reason
 
-Allen's versatile approach contrasts with Costa's aggressive finishing style.
+Both fighters are generalists with uncertainty in specific styles.
 
 ---
 
@@ -38,21 +38,21 @@ Allen's versatile approach contrasts with Costa's aggressive finishing style.
 | Field | Output |
 |---|---|
 | Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_dooho_choi_daniel_santos |
-| Style Clash Score | 6 / 10 |
-| Style Clash Label | HIGH CLASH |
-| Style Contrast Type | Volume vs Power |
-| Confidence | 6 / 10 |
+| Style Clash Score | 3 / 10 |
+| Style Clash Label | MODERATE CLASH |
+| Style Contrast Type | Unknown / Low Data |
+| Confidence | 5 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Dooho Choi | Volume Striker | Pressure Finisher |
-| Daniel Santos | Technical Boxer | MMA Generalist |
+| Dooho Choi | MMA Generalist | MMA Generalist |
+| Daniel Santos | MMA Generalist | MMA Generalist |
 
 ### Style Reason
 
-Choi's volume striking contrasts with Santos's precision and power boxing.
+Both fighters have unclear or overlapping styles.
 
 ---
 
@@ -61,8 +61,8 @@ Choi's volume striking contrasts with Santos's precision and power boxing.
 | Field | Output |
 |---|---|
 | Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_malcolm_wellmaker_juan_diaz |
-| Style Clash Score | 2.5 / 10 |
-| Style Clash Label | LOW CLASH |
+| Style Clash Score | 3 / 10 |
+| Style Clash Label | MODERATE CLASH |
 | Style Contrast Type | Unknown / Low Data |
 | Confidence | 5 / 10 |
 
@@ -75,30 +75,30 @@ Choi's volume striking contrasts with Santos's precision and power boxing.
 
 ### Style Reason
 
-Both fighters are labeled as MMA Generalists with similar uncertainty regarding their primary styles.
+Both fighters’ styles are largely unclear, leading to moderate contrast.
 
 ---
 
-## Modestas Bukauskas vs Rodolfo Bellato
+## Modestas Bukauskas vs Christian Edwards
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_modestas_bukauskas_rodolfo_bellato |
-| Style Clash Score | 2.5 / 10 |
-| Style Clash Label | LOW CLASH |
-| Style Contrast Type | Unknown / Low Data |
-| Confidence | 5 / 10 |
+| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_modestas_bukauskas_christian_edwards |
+| Style Clash Score | 4 / 10 |
+| Style Clash Label | MODERATE CLASH |
+| Style Contrast Type | Balanced MMA vs Specialist |
+| Confidence | 6 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Modestas Bukauskas | MMA Generalist | Unknown / Low Data |
-| Rodolfo Bellato | MMA Generalist | Unknown / Low Data |
+| Modestas Bukauskas | Technical Boxer | MMA Generalist |
+| Christian Edwards | MMA Generalist | Unknown / Low Data |
 
 ### Style Reason
 
-Both fighters exhibit unclear styles and archetypes.
+Both fighters exhibit some striking ability with Bukauskas having a focus on technical boxing and Edwards being less defined.
 
 ---
 
@@ -121,30 +121,30 @@ Both fighters exhibit unclear styles and archetypes.
 
 ### Style Reason
 
-Both fighters are not clearly identified in terms of style.
+Both fighters are not well-defined stylistically, showing similar unknown traits.
 
 ---
 
-## Jeremiah Wells vs Nicolas Dalby
+## Nikolay Veretennikov vs Khaos Williams
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_jeremiah_wells_nicolas_dalby |
-| Style Clash Score | 2.5 / 10 |
-| Style Clash Label | LOW CLASH |
-| Style Contrast Type | Unknown / Low Data |
-| Confidence | 5 / 10 |
+| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_nikolay_veretennikov_khaos_williams |
+| Style Clash Score | 5 / 10 |
+| Style Clash Label | HIGH CLASH |
+| Style Contrast Type | Balanced MMA vs Specialist |
+| Confidence | 6 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Jeremiah Wells | Unknown / Low Data | MMA Generalist |
-| Nicolas Dalby | Unknown / Low Data | MMA Generalist |
+| Nikolay Veretennikov | MMA Generalist | Unknown / Low Data |
+| Khaos Williams | Power Puncher | Pressure Finisher |
 
 ### Style Reason
 
-Both fighters are not clearly defined in style, indicating low contrast.
+Veretennikov brings a general skill set while Williams is a power-focused striker.
 
 ---
 
@@ -167,15 +167,15 @@ Both fighters are not clearly defined in style, indicating low contrast.
 
 ### Style Reason
 
-Both fighters are not well-defined in style, leading to low contrast.
+Limited information on both fighters' styles leads to a generalist classification.
 
 ---
 
-## Trey Ogden vs Thomas Gantt
+## Thomas Gantt vs Artur Minev
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_trey_ogden_thomas_gantt |
+| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_thomas_gantt_artur_minev |
 | Style Clash Score | 2.5 / 10 |
 | Style Clash Label | LOW CLASH |
 | Style Contrast Type | Unknown / Low Data |
@@ -185,12 +185,12 @@ Both fighters are not well-defined in style, leading to low contrast.
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Trey Ogden | MMA Generalist | MMA Generalist |
-| Thomas Gantt | MMA Generalist | MMA Generalist |
+| Thomas Gantt | MMA Generalist | Unknown / Low Data |
+| Artur Minev | MMA Generalist | Unknown / Low Data |
 
 ### Style Reason
 
-Both fighters are highly uncertain in style representation.
+Both fighters lack clear stylistic data, leading to a minimal clash in styles.
 
 ---
 
@@ -199,9 +199,9 @@ Both fighters are highly uncertain in style representation.
 | Field | Output |
 |---|---|
 | Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_ketlen_vieira_jacqueline_cavalcanti |
-| Style Clash Score | 5 / 10 |
+| Style Clash Score | 5.5 / 10 |
 | Style Clash Label | HIGH CLASH |
-| Style Contrast Type | Striker vs Grappler |
+| Style Contrast Type | Control vs Finisher |
 | Confidence | 6 / 10 |
 
 ### Fighter Archetypes
@@ -209,11 +209,11 @@ Both fighters are highly uncertain in style representation.
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
 | Ketlen Vieira | Control Grappler | Submission Hunter |
-| Jacqueline Cavalcanti | MMA Generalist | — |
+| Jacqueline Cavalcanti | MMA Generalist | Unknown / Low Data |
 
 ### Style Reason
 
-Vieira's grappling-heavy approach contrasts with Cavalcanti's striking and general MMA skills.
+Vieira’s grappling-focused style contrasts with Cavalcanti's overall MMA skill set.
 
 ---
 
@@ -222,21 +222,21 @@ Vieira's grappling-heavy approach contrasts with Cavalcanti's striking and gener
 | Field | Output |
 |---|---|
 | Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_cody_brundage_andre_petroski |
-| Style Clash Score | 5 / 10 |
+| Style Clash Score | 5.5 / 10 |
 | Style Clash Label | HIGH CLASH |
 | Style Contrast Type | Striker vs Grappler |
-| Confidence | 5 / 10 |
+| Confidence | 6 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Cody Brundage | MMA Generalist | Unknown / Low Data |
-| Andre Petroski | Control Grappler | Wrestling Pressure |
+| Cody Brundage | MMA Generalist | Pressure Finisher |
+| Andre Petroski | Control Grappler | Submission Hunter |
 
 ### Style Reason
 
-Brundage is a more versatile fighter contrasting with Petroski's grappling focus.
+Brundage's aggressive finishing style contrasts with Petroski's controlling grappling approach.
 
 ---
 
@@ -245,8 +245,8 @@ Brundage is a more versatile fighter contrasting with Petroski's grappling focus
 | Field | Output |
 |---|---|
 | Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_alice_ardelean_polyana_viana |
-| Style Clash Score | 3 / 10 |
-| Style Clash Label | MODERATE CLASH |
+| Style Clash Score | 2.5 / 10 |
+| Style Clash Label | LOW CLASH |
 | Style Contrast Type | Unknown / Low Data |
 | Confidence | 5 / 10 |
 
@@ -259,7 +259,7 @@ Brundage is a more versatile fighter contrasting with Petroski's grappling focus
 
 ### Style Reason
 
-Both fighters have unclear styles, leading to moderate contrast.
+Both fighters are not clearly defined in their styles.
 
 ---
 
@@ -268,6 +268,29 @@ Both fighters have unclear styles, leading to moderate contrast.
 | Field | Output |
 |---|---|
 | Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_daniel_barez_luis_gurule |
+| Style Clash Score | 2.5 / 10 |
+| Style Clash Label | LOW CLASH |
+| Style Contrast Type | Unknown / Low Data |
+| Confidence | 5 / 10 |
+
+### Fighter Archetypes
+
+| Fighter | Primary Archetype | Secondary Archetype |
+|---|---|---|
+| Daniel Barez | MMA Generalist | Unknown / Low Data |
+| Luis Gurule | MMA Generalist | Unknown / Low Data |
+
+### Style Reason
+
+Both fighters have unclear styles, leading to limited contrast.
+
+---
+
+## Shauna Bannon vs Nicolle Caliari
+
+| Field | Output |
+|---|---|
+| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_shauna_bannon_nicolle_caliari |
 | Style Clash Score | 2 / 10 |
 | Style Clash Label | LOW CLASH |
 | Style Contrast Type | Unknown / Low Data |
@@ -277,34 +300,11 @@ Both fighters have unclear styles, leading to moderate contrast.
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Daniel Barez | MMA Generalist | MMA Generalist |
-| Luis Gurule | MMA Generalist | MMA Generalist |
+| Shauna Bannon | MMA Generalist | MMA Generalist |
+| Nicolle Caliari | MMA Generalist | MMA Generalist |
 
 ### Style Reason
 
-Limited information on both fighters leads to low contrast.
-
----
-
-## Shauna Bannon vs Nicolle Caliari
-
-| Field | Output |
-|---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_shauna_bannon_nicolle_caliari |
-| Style Clash Score | 3 / 10 |
-| Style Clash Label | LOW CLASH |
-| Style Contrast Type | Unknown / Low Data |
-| Confidence | 4 / 10 |
-
-### Fighter Archetypes
-
-| Fighter | Primary Archetype | Secondary Archetype |
-|---|---|---|
-| Shauna Bannon | MMA Generalist | Unknown / Low Data |
-| Nicolle Caliari | MMA Generalist | Unknown / Low Data |
-
-### Style Reason
-
-Both fighters' styles are unclear, leading to low contrast.
+Both fighters have unclear styles, leading to minimal contrast.
 
 ---
