@@ -20,6 +20,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 import requests
 from openpyxl import load_workbook
@@ -31,6 +32,7 @@ SCRIPT_NAME = "ufc_fighter_fight_history_scraper.py"
 FIGHT_HISTORY_REQUEST_DELAY_SECONDS = 1.0
 REQUEST_TIMEOUT_SECONDS = 30
 REQUEST_RETRIES = 2
+MAX_ATHLETE_RECORD_PAGES = 4
 
 # For testing, set this to 10. Use None to scrape every fighter in fighters_all.
 MAX_FIGHTERS_TO_SCRAPE = None
@@ -374,8 +376,44 @@ def compact_method_group(method_group: str) -> str:
     return method_group
 
 
+def format_last_5_summary_row(row: Dict[str, object]) -> str:
+    result = clean_text(row.get("result", ""))
+    method = compact_method_group(clean_text(row.get("method_group", "")))
+    opponent = clean_text(row.get("opponent_name", ""))
+    round_value = clean_text(row.get("round", ""))
+    time_value = clean_text(row.get("time", ""))
+
+    parts = [part for part in [result, method] if part]
+    summary = " ".join(parts).strip()
+    if opponent:
+        summary = f"{summary} vs {opponent}".strip()
+    if round_value:
+        summary = f"{summary} RD {round_value}".strip()
+    if time_value:
+        summary = f"{summary} {time_value}".strip()
+    return summary
+
+
 def slug_key(row: Dict[str, object]) -> str:
     return str(row.get("fighter_slug") or row.get("fighter_profile_url") or "").strip()
+
+
+def fighter_profile_slug(value: object) -> str:
+    text = clean_text(value).strip().rstrip("/")
+    if not text:
+        return ""
+    if "/athlete/" in text:
+        return text.split("/athlete/", 1)[1].split("/", 1)[0].split("?", 1)[0]
+    return text.split("?", 1)[0]
+
+
+def title_from_slug(value: object) -> str:
+    slug = fighter_profile_slug(value)
+    return " ".join(part.capitalize() for part in slug.split("-") if part)
+
+
+def normalize_name_for_match(value: object) -> str:
+    return re.sub(r"[^a-z0-9]+", "", clean_text(value).lower())
 
 
 def extract_section(page_html: str, start_labels: Iterable[str], stop_labels: Iterable[str]) -> str:
@@ -399,10 +437,18 @@ def extract_stats_records_section(page_html: str) -> str:
 
 
 def extract_athlete_record_section(page_html: str) -> str:
+    container_matches = re.findall(
+        r'<div\b[^>]*id=["\']athlete-record["\'][^>]*>(.*?)(?=<div\b[^>]*class=["\'][^"\']*(?:faq-athlete|view-faq-athlete|c-cta-block--footer)[^"\']*["\']|<section\b[^>]*class=["\'][^"\']*faq|</main>|</body>|$)',
+        page_html,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if container_matches:
+        return "\n".join(container_matches)
+
     return extract_section(
         page_html,
         ["Athlete Record", "Fight History"],
-        ["Stats & Records", "Stats and Records", "Bio", "Q&A", "More"],
+        ["Bio", "Q&A", "More"],
     )
 
 
@@ -525,7 +571,98 @@ def extract_labeled_value(text: str, labels: Iterable[str]) -> str:
     return ""
 
 
-def card_chunk_to_fight(chunk: str) -> Dict[str, str]:
+def extract_result_pairs(chunk: str) -> Dict[str, str]:
+    pairs: Dict[str, str] = {}
+    pattern = (
+        r'<div\b[^>]*class=["\'][^"\']*c-card-event--athlete-results__result-label[^"\']*["\'][^>]*>(.*?)</div>'
+        r'\s*<div\b[^>]*class=["\'][^"\']*c-card-event--athlete-results__result-text[^"\']*["\'][^>]*>(.*?)</div>'
+    )
+    for label, value in re.findall(pattern, chunk, flags=re.IGNORECASE | re.DOTALL):
+        pairs[normalize_key(label)] = clean_text(value)
+    return pairs
+
+
+def extract_ufc_card_athletes(chunk: str) -> List[Dict[str, str]]:
+    athletes: List[Dict[str, str]] = []
+    pattern = (
+        r'<div\b[^>]*class=["\']([^"\']*c-card-event--athlete-results__(?:red|blue)-image[^"\']*)["\'][^>]*>'
+        r'.*?<a\b[^>]*href=["\']([^"\']*/athlete/([^"\']+))["\'][^>]*>'
+        r'(.*?)</a>'
+    )
+    for class_value, href, slug, body in re.findall(pattern, chunk, flags=re.IGNORECASE | re.DOTALL):
+        alt_match = re.search(r'<img\b[^>]*alt=["\']([^"\']*)["\']', body, flags=re.IGNORECASE | re.DOTALL)
+        alt = alt_match.group(1) if alt_match else ""
+        class_text = clean_text(class_value).lower()
+        result = "UNKNOWN"
+        if re.search(r"\bwin\b", class_text):
+            result = "W"
+        elif re.search(r"\bloss\b|\bloss\b", class_text):
+            result = "L"
+        athletes.append(
+            {
+                "slug": fighter_profile_slug(slug),
+                "name": clean_text(alt) or title_from_slug(slug),
+                "href": href,
+                "result": result,
+            }
+        )
+    return athletes
+
+
+def infer_current_fighter_slug(fighter: Optional[Dict[str, object]]) -> str:
+    if not fighter:
+        return ""
+    return (
+        fighter_profile_slug(fighter.get("fighter_slug", ""))
+        or fighter_profile_slug(fighter.get("fighter_profile_url", ""))
+    )
+
+
+def infer_current_fighter_name(fighter: Optional[Dict[str, object]]) -> str:
+    return clean_text(fighter.get("fighter_name", "")) if fighter else ""
+
+
+def ufc_athlete_result_card_to_fight(chunk: str, fighter: Optional[Dict[str, object]] = None) -> Dict[str, str]:
+    labels = extract_result_pairs(chunk)
+    athletes = extract_ufc_card_athletes(chunk)
+    current_slug = infer_current_fighter_slug(fighter)
+    current_name_key = normalize_name_for_match(infer_current_fighter_name(fighter))
+    current_athlete: Dict[str, str] = {}
+
+    if current_slug:
+        current_athlete = next((athlete for athlete in athletes if athlete.get("slug") == current_slug), {})
+    if not current_athlete and current_name_key:
+        current_athlete = next(
+            (athlete for athlete in athletes if normalize_name_for_match(athlete.get("name", "")) == current_name_key),
+            {},
+        )
+
+    opponent = ""
+    if current_athlete:
+        opponent_athlete = next((athlete for athlete in athletes if athlete is not current_athlete), {})
+        opponent = opponent_athlete.get("name", "") or title_from_slug(opponent_athlete.get("slug", ""))
+    elif len(athletes) == 2:
+        opponent = athletes[1].get("name", "") or title_from_slug(athletes[1].get("slug", ""))
+
+    method = clean_method_text(labels.get("method", ""))
+    result = normalize_result(current_athlete.get("result", ""))
+    return {
+        "fight_date": extract_class_value(chunk, ["c-card-event--athlete-results__date", "date"]),
+        "opponent_name": opponent,
+        "result": result,
+        "method": method,
+        "method_group": normalize_method_group(method, result),
+        "round": labels.get("round", ""),
+        "time": labels.get("time", ""),
+        "event_name": "",
+        "bout_weight_class": "",
+    }
+
+
+def card_chunk_to_fight(chunk: str, fighter: Optional[Dict[str, object]] = None) -> Dict[str, str]:
+    if "c-card-event--athlete-results" in chunk:
+        return ufc_athlete_result_card_to_fight(chunk, fighter)
+
     text = clean_text(chunk)
     method = clean_method_text(extract_class_value(chunk, ["method"]) or extract_labeled_value(text, ["method"]))
     result = normalize_result(
@@ -554,10 +691,19 @@ def extract_first_athlete_name(chunk: str) -> str:
     return clean_text(match.group(1)) if match else ""
 
 
-def extract_card_fights(page_html: str) -> List[Dict[str, str]]:
+def extract_card_fights(page_html: str, fighter: Optional[Dict[str, object]] = None) -> List[Dict[str, str]]:
     fights: List[Dict[str, str]] = []
+    for chunk in re.findall(
+        r'<article\b[^>]*class=["\'][^"\']*c-card-event--athlete-results[^"\']*["\'][^>]*>.*?</article>',
+        page_html,
+        flags=re.IGNORECASE | re.DOTALL,
+    ):
+        fight = ufc_athlete_result_card_to_fight(chunk, fighter)
+        if has_fight_signal(fight):
+            fights.append(fight)
+
     patterns = [
-        r'<article\b[^>]*class=["\'][^"\']*(?:fight|result|athlete-results|record)[^"\']*["\'][^>]*>.*?</article>',
+        r'<article\b[^>]*class=["\'][^"\']*(?:fight|result|record)[^"\']*["\'][^>]*>.*?</article>',
         r'<div\b[^>]*class=["\'][^"\']*(?:fight|result|athlete-results|record)[^"\']*["\'][^>]*>.*?</div>\s*</div>',
     ]
     for pattern in patterns:
@@ -565,7 +711,9 @@ def extract_card_fights(page_html: str) -> List[Dict[str, str]]:
             text = clean_text(chunk).lower()
             if not any(word in text for word in ["method", "round", "result", "win", "loss", "opponent"]):
                 continue
-            fight = card_chunk_to_fight(chunk)
+            if "c-card-event--athlete-results" in chunk:
+                continue
+            fight = card_chunk_to_fight(chunk, fighter)
             if has_fight_signal(fight):
                 fights.append(fight)
     return fights
@@ -709,7 +857,39 @@ def sort_fights_newest_first(fights: List[Dict[str, str]]) -> List[Dict[str, str
     return fights
 
 
-def parse_fight_history(page_html: str) -> Tuple[List[Dict[str, str]], int, int, List[str]]:
+def with_query_page(url: str, page_number: int) -> str:
+    parsed = urlparse(url)
+    query = dict(parse_qsl(parsed.query, keep_blank_values=True))
+    query["page"] = str(page_number)
+    return urlunparse(parsed._replace(query=urlencode(query)))
+
+
+def collect_athlete_record_html(
+    session: requests.Session,
+    profile_url: str,
+    initial_html: str,
+    fighter: Dict[str, object],
+) -> str:
+    combined_html = initial_html
+    fights, _, _, _ = parse_fight_history(combined_html, fighter)
+    page_number = 1
+
+    while len(fights) < 5 and page_number <= MAX_ATHLETE_RECORD_PAGES:
+        page_url = with_query_page(profile_url, page_number)
+        page_html, page_error = fetch_profile_page(session, page_url)
+        if page_error or not page_html:
+            break
+        combined_html += "\n" + page_html
+        fights, _, _, _ = parse_fight_history(combined_html, fighter)
+        page_number += 1
+
+    return combined_html
+
+
+def parse_fight_history(
+    page_html: str,
+    fighter: Optional[Dict[str, object]] = None,
+) -> Tuple[List[Dict[str, str]], int, int, List[str]]:
     athlete_record_section = extract_athlete_record_section(page_html)
     if not athlete_record_section:
         return [], 0, 0, ["Athlete Record section not found"]
@@ -717,7 +897,7 @@ def parse_fight_history(page_html: str) -> Tuple[List[Dict[str, str]], int, int,
     candidates: List[Dict[str, str]] = []
     for table in extract_tables(athlete_record_section):
         candidates.extend(table_row_to_fight(row) for row in table)
-    candidates.extend(extract_card_fights(athlete_record_section))
+    candidates.extend(extract_card_fights(athlete_record_section, fighter))
     candidates.extend(extract_json_fights(athlete_record_section))
 
     invalid_examples: List[str] = []
@@ -870,10 +1050,7 @@ def build_outcome_profile(
         "finish_loss_pct": pct(finish_loss_total, losses_total),
         "last_5_results": ",".join(str(row.get("result", "")) for row in last_5),
         "last_5_methods": ",".join(str(row.get("method_group", "")) for row in last_5),
-        "last_5_summary": ", ".join(
-            f"{row.get('result', '')} {compact_method_group(str(row.get('method_group', '')))}".strip()
-            for row in last_5
-        ),
+        "last_5_summary": ", ".join(format_last_5_summary_row(row) for row in last_5),
         "outcome_profile_status": status,
         "outcome_profile_error": full_error,
         "outcome_last_updated": timestamp,
@@ -1064,7 +1241,8 @@ def main() -> None:
 
         try:
             stats_records = parse_stats_records(page_html)
-            fights, invalid_count, duplicate_count, invalid_examples = parse_fight_history(page_html)
+            page_html = collect_athlete_record_html(session, profile_url, page_html, fighter)
+            fights, invalid_count, duplicate_count, invalid_examples = parse_fight_history(page_html, fighter)
             invalid_rows_skipped_total += invalid_count
             duplicate_rows_removed_total += duplicate_count
             if not fights:
