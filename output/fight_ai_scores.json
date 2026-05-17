@@ -6,16 +6,16 @@
     "fight_name": "Arnold Allen vs Melquizael Costa",
     "fighter_a": "Arnold Allen",
     "fighter_b": "Melquizael Costa",
-    "fighter_a_primary_archetype": "Technical Boxer",
-    "fighter_a_secondary_archetype": "Volume Striker",
-    "fighter_b_primary_archetype": "Pressure Finisher",
-    "fighter_b_secondary_archetype": "Unknown / Low Data",
-    "style_contrast_type": "Technical Striker vs Chaos Pressure",
-    "style_clash_score": 6,
-    "style_clash_label": "HIGH CLASH",
-    "style_reason": "Allen's technical striking contrasts Costa's aggressive finishing style.",
-    "confidence": 7,
-    "last_updated": "2026-05-17T00:08:29.060Z"
+    "fighter_a_primary_archetype": "MMA Generalist",
+    "fighter_a_secondary_archetype": "MMA Generalist",
+    "fighter_b_primary_archetype": "MMA Generalist",
+    "fighter_b_secondary_archetype": "MMA Generalist",
+    "style_contrast_type": "Unknown / Low Data",
+    "style_clash_score": 3,
+    "style_clash_label": "MODERATE CLASH",
+    "style_reason": "Both fighters exhibit general MMA styles with no clear divergence.",
+    "confidence": 5,
+    "last_updated": "2026-05-17T03:17:43.718Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -24,16 +24,16 @@
     "fight_name": "Dooho Choi vs Daniel Santos",
     "fighter_a": "Dooho Choi",
     "fighter_b": "Daniel Santos",
-    "fighter_a_primary_archetype": "Volume Striker",
-    "fighter_a_secondary_archetype": "Pressure Boxer",
-    "fighter_b_primary_archetype": "Kickboxer",
+    "fighter_a_primary_archetype": "Technical Boxer",
+    "fighter_a_secondary_archetype": "Volume Striker",
+    "fighter_b_primary_archetype": "Pressure Boxer",
     "fighter_b_secondary_archetype": "MMA Generalist",
     "style_contrast_type": "Striker vs Striker",
-    "style_clash_score": 4.5,
+    "style_clash_score": 4,
     "style_clash_label": "MODERATE CLASH",
-    "style_reason": "Both fighters are strikers, but their approaches differ significantly.",
+    "style_reason": "Both fighters are strikers but have differing approaches; Choi leverages technicality and volume while Santos applies pressure.",
     "confidence": 6,
-    "last_updated": "2026-05-17T00:08:35.979Z"
+    "last_updated": "2026-05-17T03:17:51.420Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -42,16 +42,16 @@
     "fight_name": "Malcolm Wellmaker vs Juan Diaz",
     "fighter_a": "Malcolm Wellmaker",
     "fighter_b": "Juan Diaz",
-    "fighter_a_primary_archetype": "MMA Generalist",
-    "fighter_a_secondary_archetype": "MMA Generalist",
+    "fighter_a_primary_archetype": "Technical Boxer",
+    "fighter_a_secondary_archetype": "Volume Striker",
     "fighter_b_primary_archetype": "MMA Generalist",
-    "fighter_b_secondary_archetype": "MMA Generalist",
-    "style_contrast_type": "Unknown / Low Data",
-    "style_clash_score": 3,
+    "fighter_b_secondary_archetype": "Unknown / Low Data",
+    "style_contrast_type": "Boxer vs Unknown",
+    "style_clash_score": 4,
     "style_clash_label": "MODERATE CLASH",
-    "style_reason": "Both fighters are not well-defined in style, leading to moderate contrast.",
-    "confidence": 5,
-    "last_updated": "2026-05-17T00:08:45.038Z"
+    "style_reason": "Wellmaker's boxing style contrasts with Diaz's unclear approach.",
+    "confidence": 6,
+    "last_updated": "2026-05-17T03:17:56.799Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -61,15 +61,15 @@
     "fighter_a": "Modestas Bukauskas",
     "fighter_b": "Christian Edwards",
     "fighter_a_primary_archetype": "MMA Generalist",
-    "fighter_a_secondary_archetype": "MMA Generalist",
+    "fighter_a_secondary_archetype": "Unknown / Low Data",
     "fighter_b_primary_archetype": "MMA Generalist",
-    "fighter_b_secondary_archetype": "MMA Generalist",
+    "fighter_b_secondary_archetype": "Unknown / Low Data",
     "style_contrast_type": "Unknown / Low Data",
-    "style_clash_score": 3,
+    "style_clash_score": 2.5,
     "style_clash_label": "LOW CLASH",
-    "style_reason": "Both fighters are largely unknown or lack distinct styles.",
+    "style_reason": "Both fighters are not well-defined in style, leading to moderate contrast.",
     "confidence": 5,
-    "last_updated": "2026-05-17T00:08:53.363Z"
+    "last_updated": "2026-05-17T03:18:03.176Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -83,11 +83,11 @@
     "fighter_b_primary_archetype": "MMA Generalist",
     "fighter_b_secondary_archetype": "Unknown / Low Data",
     "style_contrast_type": "Unknown / Low Data",
-    "style_clash_score": 0,
-    "style_clash_label": "LOW CLASH",
-    "style_reason": "Both fighters are largely unknown leading to low contrast estimation.",
+    "style_clash_score": 3,
+    "style_clash_label": "MODERATE CLASH",
+    "style_reason": "Both fighters are largely unknown, leading to a moderate clash due to potential stylistic differences.",
     "confidence": 5,
-    "last_updated": "2026-05-17T00:08:59.578Z"
+    "last_updated": "2026-05-17T03:18:09.707Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -97,15 +97,15 @@
     "fighter_a": "Nikolay Veretennikov",
     "fighter_b": "Khaos Williams",
     "fighter_a_primary_archetype": "MMA Generalist",
-    "fighter_a_secondary_archetype": "MMA Generalist",
-    "fighter_b_primary_archetype": "Pressure Finisher",
-    "fighter_b_secondary_archetype": "Power Puncher",
-    "style_contrast_type": "Balanced MMA vs Specialist",
-    "style_clash_score": 4,
+    "fighter_a_secondary_archetype": "Unknown / Low Data",
+    "fighter_b_primary_archetype": "Pressure Boxer",
+    "fighter_b_secondary_archetype": "Unknown / Low Data",
+    "style_contrast_type": "Unknown / Low Data",
+    "style_clash_score": 3,
     "style_clash_label": "MODERATE CLASH",
-    "style_reason": "Veretennikov's generalist approach contrasts with Williams' pressure and power style.",
+    "style_reason": "Limited data for Veretennikov contrasts with Williams' clear pressure approach.",
     "confidence": 5,
-    "last_updated": "2026-05-17T00:09:06.948Z"
+    "last_updated": "2026-05-17T03:18:15.250Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -121,9 +121,9 @@
     "style_contrast_type": "Unknown / Low Data",
     "style_clash_score": 2,
     "style_clash_label": "LOW CLASH",
-    "style_reason": "Both fighters' styles are unclear, leading to minimal clash potential.",
+    "style_reason": "Both fighters' styles are unclear and do not exhibit significant contrast.",
     "confidence": 5,
-    "last_updated": "2026-05-17T00:09:13.797Z"
+    "last_updated": "2026-05-17T03:18:21.966Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -137,11 +137,11 @@
     "fighter_b_primary_archetype": "MMA Generalist",
     "fighter_b_secondary_archetype": "MMA Generalist",
     "style_contrast_type": "Unknown / Low Data",
-    "style_clash_score": 1.5,
+    "style_clash_score": 2.5,
     "style_clash_label": "LOW CLASH",
-    "style_reason": "Both fighters are broadly classified without clear styles.",
+    "style_reason": "Both fighters are not clearly defined in archetypes.",
     "confidence": 5,
-    "last_updated": "2026-05-17T00:09:19.034Z"
+    "last_updated": "2026-05-17T03:18:27.584Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -153,13 +153,13 @@
     "fighter_a_primary_archetype": "Control Grappler",
     "fighter_a_secondary_archetype": "Submission Hunter",
     "fighter_b_primary_archetype": "MMA Generalist",
-    "fighter_b_secondary_archetype": "Technical Boxer",
+    "fighter_b_secondary_archetype": "Unknown / Low Data",
     "style_contrast_type": "Striker vs Grappler",
-    "style_clash_score": 6,
+    "style_clash_score": 5.5,
     "style_clash_label": "HIGH CLASH",
-    "style_reason": "Vieira's grappling focus contrasts with Cavalcanti's striking.",
+    "style_reason": "Vieira's grappling-heavy approach contrasts with Cavalcanti's undefined striking style.",
     "confidence": 6,
-    "last_updated": "2026-05-17T00:09:24.362Z"
+    "last_updated": "2026-05-17T03:18:35.938Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -171,13 +171,13 @@
     "fighter_a_primary_archetype": "MMA Generalist",
     "fighter_a_secondary_archetype": "Unknown / Low Data",
     "fighter_b_primary_archetype": "Control Grappler",
-    "fighter_b_secondary_archetype": "Unknown / Low Data",
+    "fighter_b_secondary_archetype": "Wrestling Pressure",
     "style_contrast_type": "Striker vs Grappler",
-    "style_clash_score": 5,
+    "style_clash_score": 5.5,
     "style_clash_label": "HIGH CLASH",
-    "style_reason": "Brundage's generalist striking contrasts with Petroski's grappling focus.",
-    "confidence": 5,
-    "last_updated": "2026-05-17T00:09:33.986Z"
+    "style_reason": "Brundage's general striking style contrasts with Petroski's grappling focus.",
+    "confidence": 6,
+    "last_updated": "2026-05-17T03:18:41.424Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -191,11 +191,11 @@
     "fighter_b_primary_archetype": "MMA Generalist",
     "fighter_b_secondary_archetype": "Unknown / Low Data",
     "style_contrast_type": "Unknown / Low Data",
-    "style_clash_score": 3,
+    "style_clash_score": 2.5,
     "style_clash_label": "LOW CLASH",
-    "style_reason": "Both fighters have unclear styles, leading to a minor contrast.",
+    "style_reason": "Both fighters have unclear styles, leading to a low clash score.",
     "confidence": 5,
-    "last_updated": "2026-05-17T00:09:41.764Z"
+    "last_updated": "2026-05-17T03:18:48.433Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -209,11 +209,11 @@
     "fighter_b_primary_archetype": "MMA Generalist",
     "fighter_b_secondary_archetype": "Unknown / Low Data",
     "style_contrast_type": "Unknown / Low Data",
-    "style_clash_score": 2,
+    "style_clash_score": 2.5,
     "style_clash_label": "LOW CLASH",
-    "style_reason": "Both fighters are generalized in style with unclear distinctions.",
+    "style_reason": "Both fighters are not well defined, suggesting similar generalist styles.",
     "confidence": 5,
-    "last_updated": "2026-05-17T00:09:48.218Z"
+    "last_updated": "2026-05-17T03:18:53.552Z"
   },
   {
     "event_id": "ufc_fight_night_allen_vs_costa_2026_05_16",
@@ -222,15 +222,15 @@
     "fight_name": "Shauna Bannon vs Nicolle Caliari",
     "fighter_a": "Shauna Bannon",
     "fighter_b": "Nicolle Caliari",
-    "fighter_a_primary_archetype": "Unknown / Low Data",
+    "fighter_a_primary_archetype": "MMA Generalist",
     "fighter_a_secondary_archetype": "Unknown / Low Data",
-    "fighter_b_primary_archetype": "Unknown / Low Data",
+    "fighter_b_primary_archetype": "MMA Generalist",
     "fighter_b_secondary_archetype": "Unknown / Low Data",
     "style_contrast_type": "Unknown / Low Data",
     "style_clash_score": 3,
-    "style_clash_label": "MODERATE CLASH",
-    "style_reason": "Insufficient data to determine distinct fighting styles.",
+    "style_clash_label": "LOW CLASH",
+    "style_reason": "Both fighters are recognized as generalists with unclear distinct styles.",
     "confidence": 5,
-    "last_updated": "2026-05-17T00:09:55.918Z"
+    "last_updated": "2026-05-17T03:18:59.900Z"
   }
 ]
