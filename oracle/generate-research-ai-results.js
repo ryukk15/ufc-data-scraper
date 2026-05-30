@@ -1,0 +1,454 @@
+#!/usr/bin/env node
+
+const fs = require("node:fs/promises");
+const path = require("node:path");
+
+const SCRAPER_ROOT = path.resolve(__dirname, "..");
+const OCTANT_ROOT = path.resolve(SCRAPER_ROOT, "..");
+const ENV_PATH = path.join(SCRAPER_ROOT, ".env");
+const OUTPUT_DIR = path.join(SCRAPER_ROOT, "output", "research-ai-result");
+
+function log(message) {
+  console.log(message);
+}
+
+function readEnvFile(text) {
+  const env = {};
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const match = line.match(/^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);
+    if (!match) continue;
+    const [, key, rawValue] = match;
+    env[key] = rawValue.replace(/^["']|["']$/g, "").trim();
+  }
+  return env;
+}
+
+async function loadEnv() {
+  const text = await fs.readFile(ENV_PATH, "utf-8");
+  const fileEnv = readEnvFile(text);
+  return {
+    ...fileEnv,
+    ...process.env,
+  };
+}
+
+function slugify(value) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function inferEventName(markdownText, sourcePath) {
+  const fromMarkdown = markdownText.match(/\bUFC\s+[A-Za-z]+\s+\d+\b/i)?.[0];
+  if (fromMarkdown) return fromMarkdown.replace(/\s+/g, " ").trim();
+
+  const fromPath = path.basename(sourcePath, path.extname(sourcePath)).match(/\bUFC\s+[A-Za-z]+\s+\d+\b/i)?.[0];
+  if (fromPath) return fromPath.replace(/\s+/g, " ").trim();
+
+  return "UFC Vegas 117";
+}
+
+function splitFightName(fight) {
+  const parts = cleanFightTitle(fight).split(/\s+vs\.?\s+/i).map((part) => part.trim()).filter(Boolean);
+  return {
+    fighterA: parts[0] || "Fighter A",
+    fighterB: parts[1] || "Fighter B",
+  };
+}
+
+function cleanFightTitle(value) {
+  return value
+    .replace(/\*\*/g, "")
+    .replace(/\([^)]*[+-]\d+[^)]*\)/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function fightHeadingFromLine(line) {
+  const markdownHeading = line.match(/^###\s+(.+?)\s*$/);
+  if (markdownHeading && /\bvs\.?\b/i.test(markdownHeading[1])) {
+    return markdownHeading[1].trim();
+  }
+
+  const boldHeading = line.match(/^\*\*(.+?\bvs\.?\b.+?)\*\*\s*$/i);
+  if (boldHeading && !/^best bet/i.test(boldHeading[1]) && !/^pick/i.test(boldHeading[1])) {
+    return boldHeading[1].trim();
+  }
+
+  return "";
+}
+
+function normalizeFightKey(fight) {
+  const { fighterA, fighterB } = splitFightName(fight);
+  return [fighterA, fighterB]
+    .map((name) =>
+      name
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim(),
+    )
+    .sort()
+    .join(" vs ");
+}
+
+function parseFightSections(markdownText) {
+  const lines = markdownText.split(/\r?\n/);
+  const sectionsByKey = new Map();
+  let current = null;
+
+  function flush() {
+    if (!current) return;
+    const sectionText = current.lines.join("\n").trim();
+    if (!sectionText) return;
+
+    const existing = sectionsByKey.get(current.key);
+    if (existing) {
+      existing.sections.push(sectionText);
+      existing.externalResearchText = existing.sections.join("\n\n");
+    } else {
+      sectionsByKey.set(current.key, {
+        fight: current.fight,
+        sections: [sectionText],
+        externalResearchText: sectionText,
+      });
+    }
+  }
+
+  for (const line of lines) {
+    const fightHeading = fightHeadingFromLine(line);
+    const markdownHeading = line.match(/^#{1,6}\s+(.+?)\s*$/);
+    const nonFightBoldSection = line.match(/^\*\*(Best Bets:?|Confidence Ratings.*|Long Shot Props:?)/i);
+
+    if (fightHeading || markdownHeading || nonFightBoldSection) {
+      flush();
+      current = fightHeading
+        ? {
+            fight: cleanFightTitle(fightHeading),
+            key: normalizeFightKey(fightHeading),
+            lines: [line],
+          }
+        : null;
+      continue;
+    }
+
+    if (current) {
+      current.lines.push(line);
+    }
+  }
+
+  flush();
+  return [...sectionsByKey.values()];
+}
+
+// ---------------------------------------------------------------------------
+// Research angle sanitizer
+// Normalises unitSize, odds, sportsbook, priceRead, and needsManualReview
+// before any angle is saved to JSON or rendered to Markdown.
+// ---------------------------------------------------------------------------
+
+function impliedProbabilityPct(americanOdds) {
+  const n = parseInt(americanOdds, 10);
+  if (!Number.isFinite(n) || n === 0) return null;
+  const prob = n < 0
+    ? Math.abs(n) / (Math.abs(n) + 100)
+    : 100 / (n + 100);
+  return (prob * 100).toFixed(1);
+}
+
+function isValidAmericanOdds(raw) {
+  return /^[+-]\d+$/.test(String(raw ?? "").trim());
+}
+
+function isDecimalOdds(raw) {
+  // Plain number without +/- prefix: "5.5", "7.5", "3", "2.0"
+  // These are European decimal odds leaking through from the AI.
+  return /^\d+(\.\d+)?$/.test(String(raw ?? "").trim());
+}
+
+function sanitizeResearchAngle(angle) {
+  const result = { ...angle };
+  const extraFlags = [];
+
+  // ── 1 & 2: unitSize ───────────────────────────────────────────────────────
+  const rawUnit = result.unitSize;
+  if (rawUnit === "" || rawUnit === undefined || rawUnit === null) {
+    result.unitSize = null;
+  } else {
+    const parsed = parseFloat(String(rawUnit));
+    if (!Number.isNaN(parsed) && parsed > 3) {
+      result.unitSize = null;
+      result.needsManualReview = true;
+      extraFlags.push("Unit size unclear; manual review needed.");
+    }
+  }
+
+  // ── 3, 5, 6: odds + priceRead ─────────────────────────────────────────────
+  const oddsStr = String(result.odds ?? "").trim();
+
+  if (isDecimalOdds(oddsStr)) {
+    // Decimal format — not valid American odds; flag for review
+    result.odds = "Manual Review";
+    result.priceRead = "Odds not provided or unclear; implied probability cannot be calculated.";
+    result.needsManualReview = true;
+    extraFlags.push("Odds format unclear; manual review needed.");
+  } else if (isValidAmericanOdds(oddsStr)) {
+    // Valid American odds — rebuild priceRead from the correct formula
+    const pct = impliedProbabilityPct(oddsStr);
+    result.priceRead = pct !== null
+      ? `${oddsStr} implies about a ${pct}% chance before sportsbook margin.`
+      : "Odds not provided or unclear; implied probability cannot be calculated.";
+  }
+  // Otherwise ("Manual Review", "Not listed", empty) — leave odds and priceRead untouched
+
+  // ── 4: sportsbook ─────────────────────────────────────────────────────────
+  if (!result.sportsbook || String(result.sportsbook).trim() === "") {
+    result.sportsbook = "Not listed";
+  }
+
+  // ── 7: needsManualReview catch-all ────────────────────────────────────────
+  // Already set above where triggered; ensure it's false rather than undefined when clean.
+  if (!result.needsManualReview) {
+    result.needsManualReview = false;
+  }
+
+  // ── Merge extra risk flags ────────────────────────────────────────────────
+  if (extraFlags.length > 0) {
+    result.riskFlags = [
+      ...(Array.isArray(result.riskFlags) ? result.riskFlags : []),
+      ...extraFlags,
+    ];
+  }
+
+  return result;
+}
+
+function normalizeAiResult(value, fallbackEvent, fallbackFight) {
+  const raw = value && typeof value === "object" ? value : {};
+  const data = raw.data && typeof raw.data === "object" ? raw.data : raw;
+  return {
+    event: data.event || fallbackEvent,
+    fight: data.fight || fallbackFight,
+    topLean: data.topLean || undefined,
+    researchAngles: Array.isArray(data.researchAngles)
+      ? data.researchAngles.map(sanitizeResearchAngle)
+      : [],
+  };
+}
+
+function buildPayload(event, fight, externalResearchText) {
+  const { fighterA, fighterB } = splitFightName(fight);
+  return {
+    event,
+    fight,
+    octantFightData: {
+      fighterA: {
+        name: fighterA,
+        profile: {},
+        recentFormSignals: [],
+        outcomeProfile: {},
+        lastFiveFights: [],
+      },
+      fighterB: {
+        name: fighterB,
+        profile: {},
+        recentFormSignals: [],
+        outcomeProfile: {},
+        lastFiveFights: [],
+      },
+      market: {},
+      sportsbookLines: [],
+    },
+    externalResearchText,
+  };
+}
+
+async function postToN8n(webhookUrl, payload) {
+  const response = await fetch(webhookUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  const text = await response.text();
+  let body = {};
+  try {
+    body = text ? JSON.parse(text) : {};
+  } catch {
+    body = { error: "n8n returned invalid JSON", rawResponse: text.slice(0, 600) };
+  }
+  return { status: response.status, ok: response.ok, body };
+}
+
+function lineValue(angle, key) {
+  const value = angle?.[key];
+  if (value === undefined || value === null || value === "") return "";
+  return String(value);
+}
+
+function renderMarkdownReview(event, createdAt, fights) {
+  const lines = [`# ${event} Research AI Results`, "", `Generated: ${createdAt}`, ""];
+
+  for (const fight of fights) {
+    lines.push(`## ${fight.fight}`, "");
+
+    if (fight.error) {
+      lines.push("### Error", "", fight.error, "");
+      continue;
+    }
+
+    const topLean = fight.aiResult?.topLean || {};
+    lines.push("### Top Lean");
+    lines.push(`- Title: ${lineValue(topLean, "title")}`);
+    lines.push(`- Confidence: ${lineValue(topLean, "confidence")}`);
+    lines.push(`- Status: ${lineValue(topLean, "status")}`);
+    lines.push("");
+    lines.push("### Research Angles");
+    lines.push("");
+
+    const angles = Array.isArray(fight.aiResult?.researchAngles) ? fight.aiResult.researchAngles : [];
+    if (!angles.length) {
+      lines.push("No research angles returned.", "");
+      continue;
+    }
+
+    for (const angle of angles) {
+      lines.push(`#### ${lineValue(angle, "title") || "Research Angle"}`);
+      lines.push(`- Market: ${lineValue(angle, "market")}`);
+      lines.push(`- Odds: ${lineValue(angle, "odds")}`);
+      lines.push(`- Sportsbook: ${lineValue(angle, "sportsbook")}`);
+      lines.push(`- Unit Size: ${lineValue(angle, "unitSize")}`);
+      lines.push(`- Confidence: ${lineValue(angle, "confidence")}`);
+      lines.push(`- Status: ${lineValue(angle, "status")}`);
+      lines.push(`- Price Read: ${lineValue(angle, "priceRead")}`);
+      lines.push("");
+      lines.push("Summary:");
+      lines.push(lineValue(angle, "summary") || "No summary returned.");
+      lines.push("");
+      lines.push("Data Support:");
+      const dataSupport = Array.isArray(angle.dataSupport) ? angle.dataSupport : [];
+      lines.push(...(dataSupport.length ? dataSupport : ["No data support returned."]).map((item) => `- ${item}`));
+      lines.push("");
+      lines.push("Risk Flags:");
+      const riskFlags = Array.isArray(angle.riskFlags) ? angle.riskFlags : [];
+      lines.push(...(riskFlags.length ? riskFlags : ["No risk flags returned."]).map((item) => `- ${item}`));
+      lines.push("");
+    }
+  }
+
+  return `${lines.join("\n").trim()}\n`;
+}
+
+async function main() {
+  log("=".repeat(64));
+  log("OCTANT Research Angles Offline Generator");
+  log("=".repeat(64));
+
+  let env;
+  try {
+    env = await loadEnv();
+  } catch (error) {
+    throw new Error(`Could not read ufc-stat-scraper/.env: ${error.message}`);
+  }
+
+  const researchPath = env.EVENT_RESEARCH_MD_PATH;
+  const webhookUrl = env.N8N_RESEARCH_ANGLES_WEBHOOK_URL;
+
+  if (!researchPath) {
+    throw new Error("Missing EVENT_RESEARCH_MD_PATH in ufc-stat-scraper/.env");
+  }
+  if (!webhookUrl) {
+    throw new Error("Missing N8N_RESEARCH_ANGLES_WEBHOOK_URL in ufc-stat-scraper/.env");
+  }
+
+  const resolvedResearchPath = path.isAbsolute(researchPath)
+    ? researchPath
+    : path.resolve(SCRAPER_ROOT, researchPath);
+  const relativeResearchPath = path.relative(OCTANT_ROOT, resolvedResearchPath);
+
+  log(`[1] Markdown path loaded: ${relativeResearchPath}`);
+  let markdownText;
+  try {
+    markdownText = await fs.readFile(resolvedResearchPath, "utf-8");
+  } catch (error) {
+    throw new Error(`Markdown file does not exist or cannot be read: ${relativeResearchPath}`);
+  }
+
+  const event = env.RESEARCH_EVENT_NAME || inferEventName(markdownText, resolvedResearchPath);
+  const sections = parseFightSections(markdownText);
+  log(`[2] Event: ${event}`);
+  log(`[OK] Fight sections found: ${sections.length}`);
+
+  if (!sections.length) {
+    log("[OK] No ### fight sections with 'vs' found. Nothing sent to n8n.");
+    return;
+  }
+
+  await fs.mkdir(OUTPUT_DIR, { recursive: true });
+  const createdAt = new Date().toISOString();
+  const fights = [];
+
+  for (const [index, section] of sections.entries()) {
+    const payload = buildPayload(event, section.fight, section.externalResearchText);
+    log(`[${index + 1}/${sections.length}] Sending to n8n: ${section.fight}`);
+
+    try {
+      const n8n = await postToN8n(webhookUrl, payload);
+      log(`  n8n response status: ${n8n.status}`);
+      if (!n8n.ok) {
+        fights.push({
+          fight: section.fight,
+          externalResearchText: section.externalResearchText,
+          aiResult: null,
+          status: "error",
+          error: `n8n failed with status ${n8n.status}`,
+          n8nResponse: n8n.body,
+        });
+        continue;
+      }
+
+      fights.push({
+        fight: section.fight,
+        externalResearchText: section.externalResearchText,
+        aiResult: normalizeAiResult(n8n.body, event, section.fight),
+        status: "processed",
+      });
+    } catch (error) {
+      log(`  [ERROR] ${section.fight}: ${error.message}`);
+      fights.push({
+        fight: section.fight,
+        externalResearchText: section.externalResearchText,
+        aiResult: null,
+        status: "error",
+        error: error.message,
+      });
+    }
+  }
+
+  const outputBaseName = `${slugify(event)}-research-angles`;
+  const jsonPath = path.join(OUTPUT_DIR, `${outputBaseName}.json`);
+  const markdownPath = path.join(OUTPUT_DIR, `${outputBaseName}.md`);
+  const output = {
+    event,
+    createdAt,
+    sourceMarkdownPath: relativeResearchPath,
+    fights,
+  };
+
+  await fs.writeFile(jsonPath, JSON.stringify(output, null, 2), "utf-8");
+  await fs.writeFile(markdownPath, renderMarkdownReview(event, createdAt, fights), "utf-8");
+
+  log(`[OK] JSON output: ${path.relative(OCTANT_ROOT, jsonPath)}`);
+  log(`[OK] Markdown review: ${path.relative(OCTANT_ROOT, markdownPath)}`);
+  log(`[OK] Failed fights: ${fights.filter((fight) => fight.status === "error").length}`);
+}
+
+main().catch((error) => {
+  console.error(`[ERROR] ${error.message}`);
+  process.exit(1);
+});
