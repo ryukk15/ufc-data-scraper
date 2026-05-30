@@ -42,13 +42,16 @@ function slugify(value) {
 }
 
 function inferEventName(markdownText, sourcePath) {
-  const fromMarkdown = markdownText.match(/\bUFC\s+[A-Za-z]+\s+\d+\b/i)?.[0];
+  const eventSection = markdownText.match(/###\s+Event[\s\S]{0,240}?\*\*(UFC[^*\n]+)\*\*/i)?.[1];
+  if (eventSection) return eventSection.replace(/\s+/g, " ").trim();
+
+  const fromMarkdown = markdownText.match(/^#\s+(UFC[^\n]+?)(?:\s+Betting Notes|\s+Full Card.*)?\s*$/im)?.[1];
   if (fromMarkdown) return fromMarkdown.replace(/\s+/g, " ").trim();
 
   const fromPath = path.basename(sourcePath, path.extname(sourcePath)).match(/\bUFC\s+[A-Za-z]+\s+\d+\b/i)?.[0];
   if (fromPath) return fromPath.replace(/\s+/g, " ").trim();
 
-  return "UFC Vegas 117";
+  return path.basename(sourcePath, path.extname(sourcePath)).replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
 }
 
 function splitFightName(fight) {
@@ -68,17 +71,41 @@ function cleanFightTitle(value) {
 }
 
 function fightHeadingFromLine(line) {
-  const markdownHeading = line.match(/^###\s+(.+?)\s*$/);
+  const markdownHeading = line.match(/^#{2,4}\s+(.+?)\s*$/);
   if (markdownHeading && /\bvs\.?\b/i.test(markdownHeading[1])) {
-    return markdownHeading[1].trim();
+    const heading = markdownHeading[1].trim();
+
+    if (/^UFC\b/i.test(heading)) {
+      return "";
+    }
+
+    return heading;
   }
 
   const boldHeading = line.match(/^\*\*(.+?\bvs\.?\b.+?)\*\*\s*$/i);
   if (boldHeading && !/^best bet/i.test(boldHeading[1]) && !/^pick/i.test(boldHeading[1])) {
-    return boldHeading[1].trim();
+    const heading = boldHeading[1].trim();
+
+    if (/^UFC\b/i.test(heading)) {
+      return "";
+    }
+
+    return heading;
   }
 
   return "";
+}
+
+function isGlobalResearchSectionHeading(line) {
+  const topLevelHeading = line.match(/^#\s+(.+?)\s*$/);
+  if (topLevelHeading) return true;
+
+  const sectionHeading = line.match(/^##\s+(.+?)\s*$/);
+  if (!sectionHeading) return false;
+
+  return /^(final card|straight pick|props and parlays|best bets|confidence ratings|long shot props)\b/i.test(
+    sectionHeading[1].trim(),
+  );
 }
 
 function normalizeFightKey(fight) {
@@ -121,18 +148,20 @@ function parseFightSections(markdownText) {
 
   for (const line of lines) {
     const fightHeading = fightHeadingFromLine(line);
-    const markdownHeading = line.match(/^#{1,6}\s+(.+?)\s*$/);
-    const nonFightBoldSection = line.match(/^\*\*(Best Bets:?|Confidence Ratings.*|Long Shot Props:?)/i);
 
-    if (fightHeading || markdownHeading || nonFightBoldSection) {
+    if (fightHeading) {
       flush();
-      current = fightHeading
-        ? {
-            fight: cleanFightTitle(fightHeading),
-            key: normalizeFightKey(fightHeading),
-            lines: [line],
-          }
-        : null;
+      current = {
+        fight: cleanFightTitle(fightHeading),
+        key: normalizeFightKey(fightHeading),
+        lines: [line],
+      };
+      continue;
+    }
+
+    if (isGlobalResearchSectionHeading(line)) {
+      flush();
+      current = null;
       continue;
     }
 

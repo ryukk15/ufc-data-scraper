@@ -10,7 +10,7 @@ const WEB_ROOT = path.join(OCTANT_ROOT, "octant-web");
 const requireFromWeb = createRequire(path.join(WEB_ROOT, "package.json"));
 const XLSX = requireFromWeb("xlsx");
 const ts = requireFromWeb("typescript");
-const RESEARCH_JSON_PATH = path.join(WEB_ROOT, "src", "data", "research_ai_result", "active-research-angles.json");
+const RESEARCH_JSON_PATH = path.join(SCRAPER_ROOT, "output", "research-ai-result", "active-research-angles.json");
 const OCTANT_DATA_HUB_PATH = path.join(SCRAPER_ROOT, "output", "octant_data_hub.xlsx");
 const OUTPUT_DIR = path.join(OCTANT_ROOT, "RESEARCH-RESULT");
 

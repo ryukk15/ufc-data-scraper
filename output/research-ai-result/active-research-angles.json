@@ -1,0 +1,825 @@
+{
+  "event": "UFC Vegas 117",
+  "createdAt": "2026-05-16T23:37:53.977Z",
+  "sourceMarkdownPath": "ufc-stat-scraper/src/ufc_betting_data_DFSBYNUM/UFC Vegas 117 Best Bet Article.md",
+  "fights": [
+    {
+      "fight": "Nicolle Caliari vs Shauna Bannon",
+      "externalResearchText": "**Nicolle Caliari (-275) vs Shauna Bannon (+235)**  \nWhen I first looked into the card Caliari was the spot that instantly stood out to me. The line has moved a whole dollar since then and I would tend to agree with it. It is always scary laying this much chalk on some low level WMMA, but I think Caliari should have this one in the bag. Caliari should be able to get both open mat takedowns and takedowns in the clinch. Bannon has a 40% takedown defense and a pretty poor ground game. I expect Caliari to make the striking exchanges close with her forward pressure and power, but I think she dominates when she gets this fight down to the mat. I like Caliari as a parlay piece this week and I am surprised her finish prop is so wide here with her having a 100% finish rate and Bannon being really bad on the mat.   \n**Pick: Nicolle Caliari by 2nd round SUB (8)**  \n**Best Bet: Nicolle Caliari ML (-275) on Betonline Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Nicolle Caliari vs Shauna Bannon",
+        "topLean": {
+          "title": "Nicolle Caliari Moneyline",
+          "confidence": 7.5,
+          "status": "Lean"
+        },
+        "researchAngles": [
+          {
+            "id": "nicolle-caliari-shauna-bannon-nicolle-caliari-moneyline",
+            "title": "Nicolle Caliari Moneyline",
+            "market": "Moneyline",
+            "odds": "-275",
+            "sportsbook": "Betonline Sportsbook",
+            "unitSize": null,
+            "confidence": 7.5,
+            "status": "Lean",
+            "infoTag": "Missing Unit",
+            "priceRead": "-275 implies about a 73.3% chance before sportsbook margin.",
+            "summary": "Caliari’s grappling edge and pressure should secure takedowns and control Bannon, whose 40% takedown defense and weak ground game set up a clear path to victory.",
+            "dataSupport": [
+              "Caliari can secure clinch and open mat takedowns against Bannon’s 40% defense",
+              "Bannon’s poor ground game increases submission control likelihood",
+              "Forward pressure and power give Caliari striking leverage to close distance"
+            ],
+            "riskFlags": [
+              "Chalk price reduces value if the line moves further",
+              "No unit size was listed, so stake confidence is limited",
+              "Low-level WMMA fights can be unpredictable"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "nicolle-caliari-shauna-bannon-nicolle-caliari-2nd-round-sub",
+            "title": "Nicolle Caliari 2nd Round Submission",
+            "market": "Method of Victory",
+            "odds": "Not listed",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 5,
+            "status": "Longshot Sprinkle",
+            "infoTag": "Unpriced Prop",
+            "priceRead": "No listed price, so implied probability cannot be calculated.",
+            "summary": "Caliari’s 100% finish rate and Bannon’s grappling deficiencies suggest a second-round submission is a plausible outcome if takedowns come early.",
+            "dataSupport": [
+              "Caliari has a 100% professional finish rate indicating sharp submission ability",
+              "Bannon’s weak takedown defense and ground game set up early submission opportunities",
+              "Clinching and open mat takedowns give Caliari a path to control and finish"
+            ],
+            "riskFlags": [
+              "Odds and sportsbook need to be checked before using this angle",
+              "Specific round props carry higher variance",
+              "No unit size was not listed, so stake confidence is limited"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    },
+    {
+      "fight": "Luis Gurule vs Daniel Barez",
+      "externalResearchText": "**Luis Gurule (-150) vs Daniel Barez (+130)**  \nThis is such a gross fight here and I am surprised by how much money is coming in on Gurule because he has looked absolutely awful in the UFC thus far. I think his wrestling is overrated, he’s slow on the feet, and he has no chin. He is going to have the better cardio here, but he has shown me nothing thus far that makes me wanna lay chalk on him. I think Barez is the side here at this point. I think the Barez finish only is the way to play him though. Barez is a finisher who slows down as the fight goes on. I think he has a good chance to find the chin of Gurule early, but if this fight gets extended I expect Gurule to have more and more success as the fight goes on. I don’t mind the Barez knockout prop as a long shot prop and I am surprised how juicy it is with how hard he hits and how chinny Gurule is.   \n**Pick: Daniel Barez by 1st round KO (5)**  \n**Best Bet: Daniel Barez Finish Only (+115) on Fanatics Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Luis Gurule vs Daniel Barez",
+        "topLean": {
+          "title": "Daniel Barez Finish Only",
+          "confidence": 8.5,
+          "status": "Strong Research"
+        },
+        "researchAngles": [
+          {
+            "id": "luis-gurule-vs-daniel-barez-daniel-barez-finish-only",
+            "title": "Daniel Barez Finish Only",
+            "market": "Method of Victory",
+            "odds": "+115",
+            "sportsbook": "Fanatics Sportsbook",
+            "unitSize": null,
+            "confidence": 8.5,
+            "status": "Strong Research",
+            "infoTag": "Missing Unit",
+            "priceRead": "+115 implies about a 46.5% chance before sportsbook margin.",
+            "summary": "Barez’s power and Gurule’s suspect chin set up a strong early finish case, and the +115 on a Barez stoppage offers solid risk-reward.",
+            "dataSupport": [
+              "Barez hits with heavy power that can exploit Gurule’s chin",
+              "Gurule has shown durability issues and can be caught early",
+              "Finish prop hedges against Barez’s output fading in later rounds"
+            ],
+            "riskFlags": [
+              "Unit size was not listed, so stake confidence is limited",
+              "Finish props carry higher variance",
+              "No full OCTANT fighter validation attached yet"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "luis-gurule-vs-daniel-barez-daniel-barez-1st-round-ko",
+            "title": "Daniel Barez 1st Round KO",
+            "market": "Method of Victory",
+            "odds": "Not listed",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 5,
+            "status": "Longshot Sprinkle",
+            "infoTag": "Needs Price Check",
+            "priceRead": "No listed price, so implied probability cannot be calculated.",
+            "summary": "Barez’s best window is early, and a one-round KO lines up with Gurule’s slow start and chin questions.",
+            "dataSupport": [
+              "Barez typically starts fast as a finisher before slowing in later rounds",
+              "Gurule’s slow striking pace and untested chin make him vulnerable in round one"
+            ],
+            "riskFlags": [
+              "Price needs to be checked before using this angle",
+              "Specific round props have higher variance",
+              "Sportsbook was not listed for this angle"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    },
+    {
+      "fight": "Alice Ardelean vs Polyana Viana",
+      "externalResearchText": "**Alice Ardelean (-205) vs Polyana Viana (+175)**  \nI can’t believe I am saying this, but I like Ardelean here. I think she is taking her career more seriously out of the two and I actually think she is making a lot of improvements. I love the volume of Ardelean and I think she has sneaky power as well. Viana has four wins in the UFC and all four have come in the first round. I don’t see Viana winning outside of a first round arm bar. I like violence here in this fight. I think Viana needs a finish to win and she has a 100% finish rate, but I also think Ardelean is very live to show Viana the door in this fight. The fight doesn’t go to decision is a solid look this week in my opinion and I also like Ardelean by knockout as a long shot prop as well.   \n**Pick: Alice Ardelean by 3rd round KO (7.5)**  \n**Best Bet: FDGTD (+150) on HardRock Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Alice Ardelean vs Polyana Viana",
+        "topLean": {
+          "title": "Fight Does Not Go The Distance",
+          "confidence": 8,
+          "status": "Strong Research"
+        },
+        "researchAngles": [
+          {
+            "id": "alice-ardelean-polyana-viana-alice-ardelean-moneyline",
+            "title": "Alice Ardelean Moneyline",
+            "market": "Moneyline",
+            "odds": "-205",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 6.5,
+            "status": "Lean",
+            "infoTag": "Missing Sportsbook",
+            "priceRead": "-205 implies about a 67.2% chance before sportsbook margin.",
+            "summary": "Ardelean’s volume, improving technique, and sneaky power make her a playable favorite against a fighter who needs a quick submission.",
+            "dataSupport": [
+              "Ardelean’s high striking output and pressure set the tone early",
+              "Viana has only won via first-round armbar and is less dangerous beyond round one",
+              "Ardelean appears more committed and technically sound heading into this bout"
+            ],
+            "riskFlags": [
+              "No sportsbook listed for the moneyline price",
+              "Chalk price reduces value if the line moves further",
+              "Viana’s early finishing big threat still exists in round one"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "alice-ardelean-polyana-viana-fight-does-not-go-the-distance",
+            "title": "Fight Does Not Go The Distance",
+            "market": "Fight Prop",
+            "odds": "+150",
+            "sportsbook": "HardRock Sportsbook",
+            "unitSize": null,
+            "confidence": 8,
+            "status": "Strong Research",
+            "infoTag": "Missing Unit",
+            "priceRead": "+150 implies about a 40.0% chance before sportsbook margin.",
+            "summary": "FDGTD leverages Viana’s all-or-nothing first-round finishing style and Ardelean’s sneaky power, making a finish likely.",
+            "dataSupport": [
+              "Viana has a 100% UFC finish rate, all in round one",
+              "Ardelean’s improving power can stop Viana if early scramble favors her",
+              "Both fighters hunt finishes, increasing stoppage probability"
+            ],
+            "riskFlags": [
+              "Unit size was not listed, so stake confidence is limited",
+              "A late-fight grappling battle could still drift to decision",
+              "HardRock odds may shift as betting volume grows"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "alice-ardelean-polyana-viana-alice-ardelean-3rd-round-ko",
+            "title": "Alice Ardelean 3rd Round KO",
+            "market": "Method of Victory",
+            "odds": "Not listed",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 4.5,
+            "status": "Longshot Sprinkle",
+            "infoTag": "Needs Price Check",
+            "priceRead": "No listed price, so implied probability cannot be calculated.",
+            "summary": "Ardelean’s accumulation of volume and power gives her a path to a KO in round three if she avoids the early submission threat.",
+            "dataSupport": [
+              "Ardelean’s output can wear down Viana into a late knockout",
+              "Viana’s cardio beyond round one is unproven, opening a window in round three",
+              "Ardelean’s recent improvements include sharper finishing technique"
+            ],
+            "riskFlags": [
+              "Price needs to be checked before using this angle",
+              "Sportsbook was not listed for this specific round prop",
+              "Specific round props carry higher variance"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    },
+    {
+      "fight": "Andre Petroski vs Cody Brundage",
+      "externalResearchText": "**Andre Petroski (-175) vs Cody Brundage (+150)**  \nThis fight is absolutely brutal here. On one hand you have Brundage who looks for the door as soon as there is any adversity whatsoever and on the other hand you have one of the chinniest guys in the UFC in Petroski. I actually think this is one of the more winnable fights for Brundage here because of how chinny Petroski is. Brundage usually has 7.5 good minutes in him and that could be enough for him to touch the chin here. Brundage throws hard and has some power, especially enough power to knock Petorski out. I think Brundage will be able to stuff some takedowns early on and that’ll give him some opportunities to find the chin. I don’t love the fight doesn’t go to decision price because Petroski has shown terrible finishing instincts lately, but I do like the Brundage early finish props here as a long shot prop. Every single one of his wins come in the first round so a sprinkle on his first round prop could be a solid look this week.   \n**Pick: Cody Brundage by 1st round KO (3)**  \n**Best Bet: Cody Brundage wins in RDs 1-2 (+350) on HardRock Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Andre Petroski vs Cody Brundage",
+        "topLean": {
+          "title": "Cody Brundage Wins in Rounds 1-2",
+          "confidence": 7,
+          "status": "Lean"
+        },
+        "researchAngles": [
+          {
+            "id": "andre-petroski-cody-brundage-cody-brundage-moneyline",
+            "title": "Cody Brundage Moneyline",
+            "market": "Moneyline",
+            "odds": "+150",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 6.5,
+            "status": "Watchlist",
+            "infoTag": "Missing Sportsbook",
+            "priceRead": "+150 implies about a 40.0% chance before sportsbook margin.",
+            "summary": "Brundage’s power and takedown defense early create an upset chance on the +150 ML.",
+            "dataSupport": [
+              "Brundage throws hard and has power to hurt opponents",
+              "He can stuff takedowns and force striking exchanges",
+              "Petroski’s chin has been questioned under pressure"
+            ],
+            "riskFlags": [
+              "Sportsbook was not listed for this angle",
+              "Line may drift if money favors Petroski at this price",
+              "Upset potential inherently carries higher variance"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "andre-petroski-cody-brundage-cody-brundage-rds-1-2",
+            "title": "Cody Brundage Wins in Rounds 1-2",
+            "market": "Method of Victory",
+            "odds": "+350",
+            "sportsbook": "HardRock Sportsbook",
+            "unitSize": null,
+            "confidence": 7,
+            "status": "Lean",
+            "infoTag": "Missing Unit",
+            "priceRead": "+350 implies about a 22.2% chance before sportsbook margin.",
+            "summary": "Brundage’s early power and history of opening-round finishes support a push on the 1-2 round KO line.",
+            "dataSupport": [
+              "All of Brundage’s UFC wins have come in Round 1",
+              "He throws with power early and can hurt Petroski’s chin",
+              "Petroski’s finishing instincts have been lacking recently"
+            ],
+            "riskFlags": [
+              "Unit size was not listed, so stake confidence is limited",
+              "Finish props swing heavily on early grappling exchanges",
+              "Petroski may adjust defensively after early success"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "andre-petroski-cody-brundage-cody-brundage-1st-round-ko",
+            "title": "Cody Brundage First Round KO",
+            "market": "Method of Victory",
+            "odds": "Not listed",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 4.5,
+            "status": "Longshot Sprinkle",
+            "infoTag": "Needs Price Check",
+            "priceRead": "No listed price, so implied probability cannot be calculated.",
+            "summary": "Brundage’s history of first-round finishes makes a 1st-round KO prop an intriguing high-variance play.",
+            "dataSupport": [
+              "Brundage has finished every UFC win in Round 1",
+              "He can stuff takedowns and keep the fight striking early",
+              "Petroski’s questionable chin amplifies early power risk"
+            ],
+            "riskFlags": [
+              "Odds need to be checked before using this angle",
+              "Specific round props carry higher variance",
+              "No sportsbook listed for this prop"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    },
+    {
+      "fight": "Jacqueline Cavalcanti vs Ketlen Vieira",
+      "externalResearchText": "**Jacqueline Cavalcanti (-170) vs Ketlen Vieira (+145)**  \nI think this is one of the closer fights on the entire card here and it really comes down to the gameplan of Vieira. I think the striking will be competitive, but I favor the volume of Cavalcanti on the feet. Vieira needs to get takedowns here and if she does she could actually look like the favorite here. Vieira has fought the much better competition and I am not that impressed with Cavalcanti, but her volume is good and she has shown good takedown defense thus far. I am ever so slightly leaning with Cavalcanti here to win, but I think this fight has split decision written all over it. I actually don’t mind the point spread here for Vieira. I thought it would be a much worse price honestly. I think she could go out there and steal at least one round here so I might look at taking a shot at that this week. I am going to pick Cavalcanti here, but it is probably a dog or pass at these odds.   \n**Pick: Jacqueline Cavalcanti by DEC (2)**  \n**Best Bet: Ketlen Vieira \\+3.5 point spread (-205) on Draftkings Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Jacqueline Cavalcanti vs Ketlen Vieira",
+        "topLean": {
+          "title": "Ketlen Vieira +3.5 Point Spread",
+          "confidence": 7.5,
+          "status": "Lean"
+        },
+        "researchAngles": [
+          {
+            "id": "jacqueline-cavalcanti-vs-ketlen-vieira-ketlen-vieira-3-5-point-spread",
+            "title": "Ketlen Vieira +3.5 Point Spread",
+            "market": "Spread",
+            "odds": "-205",
+            "sportsbook": "DraftKings Sportsbook",
+            "unitSize": null,
+            "confidence": 7.5,
+            "status": "Lean",
+            "infoTag": "Missing Unit",
+            "priceRead": "-205 implies about a 67.2% chance before sportsbook margin.",
+            "summary": "Vieira +3.5 is attractive since her wrestling can help her snag at least one round, and the price isn’t as steep as expected for a minimal spread.",
+            "dataSupport": [
+              "Vieira’s takedown ability can help her control rounds",
+              "Close striking battle sets up a potential round steal",
+              "+3.5 line gives cushion if she only secures one round"
+            ],
+            "riskFlags": [
+              "Unit size was not listed, so stake confidence is limited",
+              "Chalk price could move further, reducing value",
+              "Cavalcanti could dominate striking and negate the spread"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "jacqueline-cavalcanti-vs-ketlen-vieira-cavalcanti-by-decision",
+            "title": "Jacqueline Cavalcanti by Decision",
+            "market": "Method of Victory",
+            "odds": "Not listed",
+            "sportsbook": "Not listed",
+            "unitSize": 2,
+            "confidence": 4.5,
+            "status": "Longshot Sprinkle",
+            "infoTag": "Unpriced Prop",
+            "priceRead": "No listed price, so implied probability cannot be calculated.",
+            "summary": "Cavalcanti’s volume and takedown defense point toward a close fight likely ending in a decision.",
+            "dataSupport": [
+              "Cavalcanti’s heavy strike volume can sway judges",
+              "Good takedown defense helps keep the fight standing",
+              "Fight style suggests a competitive bout fitting a decision outcome"
+            ],
+            "riskFlags": [
+              "No odds provided, so price needs to be checked",
+              "Specific decision prop carries high variance",
+              "Author labels it a likely pass/dog at the current pricing"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    },
+    {
+      "fight": "Thomas Gantt vs Artur Minev",
+      "externalResearchText": "**Thomas Gantt (-200) vs Artur Minev (+170)**  \nI am really high on Gantt as a prospect, but I was also very impressed with Minev. This is a striker vs grappler matchup here. On the feet Minev is going to be very dangerous and has the power to knock Gantt out and Gantt has the wrestling to take down most guys in the division. As long as Gantt fights how he usually does here and gives Minev no space and wrestles hard for 15 minutes I see him getting his hand raised. I could see Gantt winning this fight by any method, but I lean decision here. I won’t be touching this fight, but if I did I would just play the Gantt moneyline. I was really impressed by Minev though so I don’t think I wanna lay this much chalk against him.   \n**Pick: Thomas Gantt by DEC (5.5)**  \n**Best Bet: Thomas Gantt ML (-200) on Betonline Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Thomas Gantt vs Artur Minev",
+        "topLean": {
+          "title": "Thomas Gantt Moneyline",
+          "confidence": 8,
+          "status": "Strong Research"
+        },
+        "researchAngles": [
+          {
+            "id": "thomas-gantt-artur-minev-thomas-gantt-moneyline",
+            "title": "Thomas Gantt Moneyline",
+            "market": "Moneyline",
+            "odds": "-200",
+            "sportsbook": "Betonline Sportsbook",
+            "unitSize": null,
+            "confidence": 8,
+            "status": "Strong Research",
+            "infoTag": "Missing Unit",
+            "priceRead": "-200 implies about a 66.7% chance before sportsbook margin.",
+            "summary": "Gantt’s wrestling and pressure should neutralize Minev’s power and secure the win at -200 ML.",
+            "dataSupport": [
+              "Gantt’s takedowns limit Minev’s striking opportunities",
+              "Top control and pressure can drain Minev’s offense",
+              "Source designates this as a best bet at this price"
+            ],
+            "riskFlags": [
+              "Unit size was not listed, so stake confidence is limited",
+              "No full OCTANT fighter validation attached yet"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "thomas-gantt-artur-minev-thomas-gantt-by-decision",
+            "title": "Thomas Gantt by Decision",
+            "market": "Method of Victory",
+            "odds": "Not listed",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 5,
+            "status": "Longshot Sprinkle",
+            "infoTag": "Needs Price Check",
+            "priceRead": "No listed price, so implied probability cannot be calculated.",
+            "summary": "A decision for Gantt leverages his wrestling advantage over 15 minutes and limits Minev’s knockout upside.",
+            "dataSupport": [
+              "Gantt’s grappling-focused style favors a points win over a finish",
+              "Persistent takedowns reduce Minev’s power exchanges",
+              "Source lean is toward a decision rather than KO/TKO or submission"
+            ],
+            "riskFlags": [
+              "Price needs to be checked before using this angle",
+              "Sportsbook was not listed for this angle",
+              "Method-of-victory props carry higher variance"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    },
+    {
+      "fight": "Ivan Erslan vs Tuco Tokkos",
+      "externalResearchText": "**Ivan Erslan (-160) vs Tuco Tokkos (+140)**  \nThis fight is pretty brutal here. I thought I would be getting to an Erslan knockout prop in this fight, but the lines are unplayable. They are all over it. I was also not impressed with the volume of Erslan and I could see this fight being pretty awful and a lot closer than it needs to be if Erslan doesn’t let his hands go. I don’t think Tokkos is going to have a ton of success here in the grappling and I really think Erslan should knock this guy out, but the lack of volume from Erslan scares me. I am still going to pick Erslan by knockout, but I don’t really want to bet on this fight. I will give out the Erslan knockout prop as the best bet, but I was hoping for a much better price on it.   \n**Pick: Ivan Erslan by 1st round KO (5)**  \n**Best Bet: Ivan Erslan wins by KO (+135) on HardRock Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Ivan Erslan vs Tuco Tokkos",
+        "topLean": {
+          "title": "Ivan Erslan by KO",
+          "confidence": 8,
+          "status": "Strong Research"
+        },
+        "researchAngles": [
+          {
+            "id": "ivan-erslan-ko",
+            "title": "Ivan Erslan by KO",
+            "market": "Method of Victory",
+            "odds": "+135",
+            "sportsbook": "HardRock Sportsbook",
+            "unitSize": null,
+            "confidence": 8,
+            "status": "Strong Research",
+            "infoTag": "Missing Unit",
+            "priceRead": "+135 implies about a 42.6% chance before sportsbook margin.",
+            "summary": "Erslan’s power edge and favorable grappling matchup make the +135 KO line look playable.",
+            "dataSupport": [
+              "Erslan’s knockout power is a significant edge",
+              "Tokkos has struggled to impose grappling offense",
+              "+135 pricing offers value given expected finish"
+            ],
+            "riskFlags": [
+              "Erslan’s low striking volume could limit KO chances",
+              "Knockout props carry high variance",
+              "Unit size was not listed, so stake confidence is limited",
+              "No full OCTANT fighter validation attached yet"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "ivan-erslan-1st-round-ko",
+            "title": "Ivan Erslan 1st Round KO",
+            "market": "Fight Prop",
+            "odds": "Not listed",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 4.5,
+            "status": "Longshot Sprinkle",
+            "infoTag": "Unpriced Prop",
+            "priceRead": "No listed price, so implied probability cannot be calculated.",
+            "summary": "A first-round KO taps into Erslan’s power upside, though early finish props are highly variable.",
+            "dataSupport": [
+              "Erslan has shown ability to secure early finishes",
+              "Tokkos’ defensive wrestling may leave openings early",
+              "Early KO props can carry inflated prices chasing highlights"
+            ],
+            "riskFlags": [
+              "No odds or sportsbook provided for this prop",
+              "High variance in first-round finish bets",
+              "Erslan’s low volume could delay or prevent an early knockout"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    },
+    {
+      "fight": "Khaos Williams vs Nikolay Veretennikov",
+      "externalResearchText": "**Khaos Williams (-110) vs Nikolay Veretennikov (-110)**  \nI think these guys are very well matched here and the line definitely indicates that. I am not a big fan of Vereteenikov at all, but he is going to get the fight that he wants here. Veretennikov is a high level striker and very solid on the feet. His ground game is one of the worst in the division, but luckily for him Williams has landed only one takedown in his entire career. I think this fight is going to be so close and I actually think this fight is going the distance because of how durable both fighters are. I am going to slightly lean to the Veretennikov side, but my favorite look here is the over 1.5 rounds.   \n**Pick: Nikolay Veretennikov by DEC (2)**  \n**Best Bet: Over 1.5 rounds (-210) on BET365 Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Khaos Williams vs Nikolay Veretennikov",
+        "topLean": {
+          "title": "Over 1.5 Rounds",
+          "confidence": 7.5,
+          "status": "Lean"
+        },
+        "researchAngles": [
+          {
+            "id": "khaos-williams-nikolay-veretennikov-over-1.5-rounds",
+            "title": "Over 1.5 Rounds",
+            "market": "Total Rounds",
+            "odds": "-210",
+            "sportsbook": "BET365 Sportsbook",
+            "unitSize": null,
+            "confidence": 7.5,
+            "status": "Lean",
+            "infoTag": "Missing Unit",
+            "priceRead": "-210 implies about a 67.7% chance before sportsbook margin.",
+            "summary": "Over 1.5 rounds is appealing given both fighters’ durability and Williams’s limited takedown threat, making an early finish unlikely.",
+            "dataSupport": [
+              "Both fighters have durable records with few career finishes",
+              "Williams has landed only one takedown, limiting ground finish paths",
+              "Veretennikov’s striking-heavy style suggests slower finish pace"
+            ],
+            "riskFlags": [
+              "Chalk price reduces value if the line moves further",
+              "Specific round props can shift on early damage or late finishes",
+              "Unit size was not listed, so stake confidence is limited"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "khaos-williams-nikolay-veretennikov-veretennikov-by-decision",
+            "title": "Nikolay Veretennikov by Decision",
+            "market": "Method of Victory",
+            "odds": "Not listed",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 5.5,
+            "status": "Watchlist",
+            "infoTag": "Unpriced Prop",
+            "priceRead": "No listed price, so implied probability cannot be calculated.",
+            "summary": "Veretennikov’s striking edge and both fighters’ cardio suggest a competitive bout that likely ends in a decision for him.",
+            "dataSupport": [
+              "Veretennikov is a high-level striker with strong stand-up skills",
+              "Williams has only one career takedown, limiting finish opportunities",
+              "Both fighters project to be durable and fight through damage"
+            ],
+            "riskFlags": [
+              "Price needs to be checked before using this angle",
+              "Sportsbook was not listed for this angle",
+              "Method-of-victory props can have high variance"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    },
+    {
+      "fight": "Benardo Sopaj vs Timmy Cuamba",
+      "externalResearchText": "**Benardo Sopaj (-130) vs Timmy Cuamba (+110)**  \nWe have two solid prospects going at it here. I have been really impressed with the improvements that Cuamba has made. I still think he can be taken down and I still question his durability a bit after the Almeida fight, but I think he is getting better. I slightly lean Sopaj here due to the wrestling and the power. I think Sopaj should be able to mix some takedowns in here and on the feet I see him landing the bigger shots here. I think this fight could end up playing out very closely though if Sopaj starts to slow down and that is the worry for me. I see this fight going to decision and I see this fight being close. Once again, I don’t mind the \\+3.5 point spread on the underdog here in Cuamba. I think he is getting a lot better and he should have the better cardio down the stretch, but I think it is going to be Sopaj getting the nod here ever so slightly.   \n**Pick: Benardo Sopaj by DEC (1.5)**  \n**Best Bet: Timmy Cuamba \\+3.5 point spread (-160) on Draftkings Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Benardo Sopaj vs Timmy Cuamba",
+        "topLean": {
+          "title": "Timmy Cuamba +3.5 Point Spread",
+          "confidence": 7,
+          "status": "Lean"
+        },
+        "researchAngles": [
+          {
+            "id": "benardo-sopaj-by-decision",
+            "title": "Benardo Sopaj by Decision",
+            "market": "Method of Victory",
+            "odds": "Not listed",
+            "sportsbook": "Not listed",
+            "unitSize": 1.5,
+            "confidence": 5.5,
+            "status": "Watchlist",
+            "infoTag": "Unpriced Prop",
+            "priceRead": "No listed price, so implied probability cannot be calculated.",
+            "summary": "Sopaj’s mix of wrestling and power should help him edge a close decision over five rounds.",
+            "dataSupport": [
+              "Sopaj’s wrestling can control takedown exchanges and steal rounds",
+              "His size and power advantage can translate into more significant strikes",
+              "Research expects this fight to go the distance and remain competitive"
+            ],
+            "riskFlags": [
+              "Price needs to be checked before using this angle",
+              "No sportsbook was listed for this decision prop",
+              "Close fights can swing on late-round momentum shifts"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "timmy-cuamba-3.5-point-spread",
+            "title": "Timmy Cuamba +3.5 Point Spread",
+            "market": "Spread",
+            "odds": "-160",
+            "sportsbook": "DraftKings Sportsbook",
+            "unitSize": null,
+            "confidence": 7,
+            "status": "Lean",
+            "infoTag": "Missing Unit",
+            "priceRead": "-160 implies about a 61.5% chance before sportsbook margin.",
+            "summary": "Cuamba’s improving cardio and technical growth make him a viable candidate to cover +3.5 late in the fight.",
+            "dataSupport": [
+              "Cuamba has shown improvements in conditioning to maintain pace through later rounds",
+              "Sopaj may slow down late, giving Cuamba more opportunities to stay competitive",
+              "The spread cushion allows Cuamba to lose a close decision and still cover"
+            ],
+            "riskFlags": [
+              "Unit size was not listed, so stake confidence is limited",
+              "Spread value diminishes if Sopaj maintains pace and avoids late fatigue",
+              "Line movement could erode value if money comes in early on Cuamba"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    },
+    {
+      "fight": "Malcolm Wellmaker vs Juan Diaz",
+      "externalResearchText": "**Malcolm Wellmaker (-275) vs Juan Diaz (+210)**  \nI feel like this is a solid spot for Wellmaker to get back on track here. Wellmaker took his first loss in his last fight, but this is a very big step down in competition. Diaz has a pretty looking record, but his level of competition isn’t great. Diaz can be low volume at times and he is very hittable. I think Wellmaker is going to land hard here and potentially hurt Diaz in this fight. I think Diaz might try to grapple here, but I doubt he has any success. I expect Wellmaker to land the bigger shots, have the bigger moments and either get a knockout or win by decision. I like the Wellmaker moneyline as a parlay piece this week and I like the Wellmaker knockout or decision double chance to improve the price tag a bit.   \n**Pick: Malcolm Wellmaker by DEC (8)**  \n**Best Bet: Malcolm Wellmaker wins by KO/DEC (-200) on BET365 Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Malcolm Wellmaker vs Juan Diaz",
+        "topLean": {
+          "title": "Malcolm Wellmaker by KO or Decision",
+          "confidence": 8.2,
+          "status": "Strong Research"
+        },
+        "researchAngles": [
+          {
+            "id": "malcolm-wellmaker-vs-juan-diaz-wellmaker-ko-or-decision",
+            "title": "Malcolm Wellmaker by KO or Decision",
+            "market": "Method of Victory",
+            "odds": "-200",
+            "sportsbook": "BET365 Sportsbook",
+            "unitSize": null,
+            "confidence": 8.2,
+            "status": "Strong Research",
+            "infoTag": "Missing Unit",
+            "priceRead": "-200 implies about a 66.7% chance before sportsbook margin.",
+            "summary": "A double chance on Wellmaker boosts value as his power and step-down in competition give him multiple paths to win, either by finish or outpointing Diaz.",
+            "dataSupport": [
+              "Wellmaker is facing a notable cut in opponent quality from his last loss",
+              "Diaz is hittable and throws low volume, playing into Wellmaker's power advantage",
+              "Wellmaker’s significant striking power creates a realistic KO path or large round wins",
+              "Diaz may attempt grappling but has shown limited success in past bouts"
+            ],
+            "riskFlags": [
+              "Unit size was not listed, so stake confidence is limited",
+              "Finish props can swing on early grappling exchanges",
+              "Chalk price reduces value if line moves further"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "malcolm-wellmaker-vs-juan-diaz-wellmaker-moneyline",
+            "title": "Malcolm Wellmaker Moneyline",
+            "market": "Moneyline",
+            "odds": "-275",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 7.3,
+            "status": "Lean",
+            "infoTag": "Missing Sportsbook",
+            "priceRead": "-275 implies about a 73.3% chance before sportsbook margin.",
+            "summary": "Wellmaker’s power and pressure should outmatch Diaz over three rounds, making the straight ML a useful play, especially as a parlay leg.",
+            "dataSupport": [
+              "Wellmaker takes a significant step down in competition here",
+              "Diaz’s low striking volume and durability concerns favor an aggressive attacker",
+              "Wellmaker’s experience edge against limited opposition should show"
+            ],
+            "riskFlags": [
+              "Sportsbook was not listed for this angle",
+              "Chalk price may move further if sharp money arrives",
+              "No full OCTANT fighter validation attached yet"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "malcolm-wellmaker-vs-juan-diaz-wellmaker-by-decision",
+            "title": "Malcolm Wellmaker by Decision",
+            "market": "Method of Victory",
+            "odds": "Not listed",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 5.5,
+            "status": "Watchlist",
+            "infoTag": "Needs Price Check",
+            "priceRead": "No listed price, so implied probability cannot be calculated.",
+            "summary": "Wellmaker’s volume and Diaz’s slow pace create a path to a clear decision victory over three rounds.",
+            "dataSupport": [
+              "Wellmaker should outland Diaz consistently over distance",
+              "Diaz’s low output makes it difficult for him to steal rounds",
+              "Grappling attempts by Diaz are unlikely to change close rounds"
+            ],
+            "riskFlags": [
+              "Price needs to be checked before using this angle",
+              "Sportsbook was not listed for this angle",
+              "Decision props can be chalky and overvalued"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    },
+    {
+      "fight": "Daniel Santos vs Doo Ho Choi",
+      "externalResearchText": "**Daniel Santos (-170) vs Doo Ho Choi (+145)**  \nThis right here is my main event. I think this fight is going to be an absolute war and it is by far and away the best fight on the card this week. This is a fight I just wanna sit back and enjoy and I don’t really like anything from a betting perspective. The initial thought on this fight was violence, but I could see this being an all out war that somehow goes the distance and that’s actually what I am picking to happen here. In terms of making a pick here I am going to lean towards the Santos side. Santos is the younger fighter here and he is going to be the more durable fighter as well. Santos is a bantamweight, but he has shown that he can absolutely have success in the featherweight division and I expect his success to continue here. I could see Santos hurting Choi here and I also think Santos can mix in the wrestling here as well. Santos is next level tough and durable so I would be a little surprised if Choi finished him here and if Choi doesn’t finish him I expect Santos to be the slightly better minute winner wherever this fight goes. From a betting perspective it is Santos or pass, but I am going to be passing on this one here. If anything there may even be some value on Choi here in what looks to be an absolute war between two guys who are going to go after it for the full 15 minutes, but I have to take Santos here for the best bet because of the advantages that I mentioned. I can’t wait for this fight as a fan, but there isn’t much sticking out from a betting perspective.   \n**Pick: Daniel Santos by DEC (3)**  \n**Best Bet: Daniel Santos ML (-170) on Betonline Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Daniel Santos vs Doo Ho Choi",
+        "topLean": {
+          "title": "Daniel Santos Moneyline",
+          "confidence": 8,
+          "status": "Strong Research"
+        },
+        "researchAngles": [
+          {
+            "id": "daniel-santos-vs-doo-ho-choi-daniel-santos-moneyline",
+            "title": "Daniel Santos Moneyline",
+            "market": "Moneyline",
+            "odds": "-170",
+            "sportsbook": "Betonline Sportsbook",
+            "unitSize": null,
+            "confidence": 8,
+            "status": "Strong Research",
+            "infoTag": "Complete",
+            "priceRead": "-170 implies about a 63.0% chance before sportsbook margin.",
+            "summary": "Santos’ youth, durability, and wrestling mix give him an edge to control the fight and secure a decision victory.",
+            "dataSupport": [
+              "Santos’ youth and durability should withstand Choi’s aggression",
+              "Mixing wrestling gives Santos a path to control the fight",
+              "Santos has shown success moving up to featherweight"
+            ],
+            "riskFlags": [
+              "Unit size was not listed, so stake confidence is limited",
+              "Chalk price reduces value if the line moves further",
+              "A war scenario could swing in Choi's favor with a big shot",
+              "No full OCTANT fighter validation attached yet"
+            ],
+            "needsManualReview": false
+          },
+          {
+            "id": "daniel-santos-vs-doo-ho-choi-daniel-santos-decision",
+            "title": "Daniel Santos by Decision",
+            "market": "Method of Victory",
+            "odds": "Not listed",
+            "sportsbook": "Not listed",
+            "unitSize": null,
+            "confidence": 4.5,
+            "status": "Longshot Sprinkle",
+            "infoTag": "Needs Price Check",
+            "priceRead": "No listed price, so implied probability cannot be calculated.",
+            "summary": "Santos’ durability and wrestling edge set up a likely decision finish if the scrap stays on the feet.",
+            "dataSupport": [
+              "Santos’ wrestling mix should neutralize Choi’s finishing tools",
+              "Choi has never finished a fighter as durable as Santos",
+              "Expect a war of attrition leading to a judges’ decision"
+            ],
+            "riskFlags": [
+              "Price needs to be checked before using this angle",
+              "Sportsbook was not listed for this angle",
+              "Specific method props carry higher variance"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    },
+    {
+      "fight": "Arnold Allen vs Melquizael Costa",
+      "externalResearchText": "**Arnold Allen (-120) vs Melquizael Costa (+100)**  \nThere has been a lot of money coming in on Costa and I don’t really get it to be honest. I have never been that high on Allen, but this is a big step down in competition for him from some of the guys he has been facing these last several years. I think the biggest factor for this fight is the fact that it is five rounds. Costa slows down as the fight goes in three round fights and now we are adding an extra two rounds. I like the pressure and durability of Allen and I think that pressure could definitely start to get to Costa as the fight goes on. I think Allen has fought the much better competition, has the much better hands, has the better cardio, and the better durability. Costa has the better kicks, but I think the pressure of Allen could take that away a bit, especially as the fight goes on. I think there is value on Allen here. I was actually thinking about playing him earlier in the week and now that the money has come in on Costa, I want to play him even more now. I think the moneyline for Allen is a solid look this week.  \n**Pick: Arnold Allen by DEC (6)**  \n**Best Bet: Arnold Allen ML (-120) on Betonline Sportsbook**",
+      "aiResult": {
+        "event": "UFC Vegas 117",
+        "fight": "Arnold Allen vs Melquizael Costa",
+        "topLean": {
+          "title": "Arnold Allen Moneyline",
+          "confidence": 8,
+          "status": "Strong Research"
+        },
+        "researchAngles": [
+          {
+            "id": "arnold-allen-vs-melquizael-costa-arnold-allen-moneyline",
+            "title": "Arnold Allen Moneyline",
+            "market": "Moneyline",
+            "odds": "-120",
+            "sportsbook": "Betonline Sportsbook",
+            "unitSize": null,
+            "confidence": 8,
+            "status": "Strong Research",
+            "infoTag": "Missing Unit",
+            "priceRead": "-120 implies about a 54.5% chance before sportsbook margin.",
+            "summary": "Allen’s five-round pressure and cardio edge should exploit Costa’s late-fight decline, making -120 ML a solid value play.",
+            "dataSupport": [
+              "Costa’s cardio fades in three-round fights, so extra rounds favor Allen",
+              "Allen’s pressure and durability can neutralize Costa’s kicking game late",
+              "Allen has faced tougher opposition and shown consistent five-round cardio"
+            ],
+            "riskFlags": [
+              "Unit size was not listed, so stake confidence is limited",
+              "Costa’s early kicks could create damage before Allen’s pressure sets in",
+              "Chalk price may shorten further if money keeps backing Allen",
+              "No full OCTANT fighter validation attached yet"
+            ],
+            "needsManualReview": false
+          }
+        ]
+      },
+      "status": "processed"
+    }
+  ]
+}

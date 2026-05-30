@@ -2,7 +2,7 @@
 
 Oracle is the OCTANT layer that turns collected fight data and outside research notes into
 saved research signals. The frontend does not call n8n or generate these files live.
-It only reads the prepared output that Oracle syncs into `octant-web/src/data`.
+In production, Vercel should fetch the prepared output from the backend API.
 
 Run these commands from the scraper project root:
 
@@ -12,7 +12,7 @@ cd /Users/morpheus/Dev/projects/octant/ufc-stat-scraper
 
 ## Full Research Update
 
-Generate research angles through n8n, then sync the latest saved result into the frontend:
+Generate research angles through n8n, then publish the latest saved result for the backend API:
 
 ```bash
 node oracle/update-research-results.js
@@ -21,15 +21,14 @@ node oracle/update-research-results.js
 This runs:
 
 1. `node oracle/generate-research-ai-results.js`
-2. `node oracle/sync-research-ai-result.js`
+2. `node oracle/publish-research-api-result.js`
 
-## Sync Only
+## Publish Only
 
-If research results already exist and you only want to copy the latest saved result into the
-frontend data folder:
+If research results already exist and you only want to update the stable API source file:
 
 ```bash
-node oracle/update-research-results.js --sync-only
+node oracle/update-research-results.js --publish-only
 ```
 
 ## Generate Only
@@ -53,26 +52,29 @@ N8N_RESEARCH_ANGLES_WEBHOOK_URL=http://localhost:5678/webhook/research-angles
 EVENT_RESEARCH_MD_PATH=src/ufc_betting_data_DFSBYNUM/ufc-vegas-117-research.md
 ```
 
-## Sync Only Script
+## Publish Script
 
 ```bash
-node oracle/sync-research-ai-result.js
+node oracle/publish-research-api-result.js
 ```
 
-This copies saved Oracle output into:
+This copies the newest saved Oracle JSON into a stable active file:
 
 ```txt
-/Users/morpheus/Dev/projects/octant/octant-web/src/data/research_ai_result/
+/Users/morpheus/Dev/projects/octant/ufc-stat-scraper/output/research-ai-result/active-research-angles.json
 ```
 
-It also updates:
+It also updates the readable markdown active file when available:
 
 ```txt
-active-research-angles.json
-active-research-angles.md
+/Users/morpheus/Dev/projects/octant/ufc-stat-scraper/output/research-ai-result/active-research-angles.md
 ```
 
-Those active files are what the frontend reads.
+The backend API should serve `active-research-angles.json` at:
+
+```txt
+GET /api/research-angles
+```
 
 ## Grade Research Results
 
@@ -85,7 +87,7 @@ node oracle/report-research-grades.js
 This reads:
 
 ```txt
-octant-web/src/data/research_ai_result/active-research-angles.json
+ufc-stat-scraper/output/research-ai-result/active-research-angles.json
 ufc-stat-scraper/output/octant_data_hub.xlsx
 octant-web/src/lib/betGrading.ts
 ```
@@ -113,4 +115,5 @@ When n8n moves to Belfry, update `N8N_RESEARCH_ANGLES_WEBHOOK_URL` in
 ## Frontend Boundary
 
 `octant-web` should stay display-only for this workflow. It should not own Oracle scripts,
-call n8n directly, or store Oracle webhook config. The frontend only reads the synced output.
+call n8n directly, or store Oracle webhook config. In production, the frontend should read
+research angles from the backend API.
