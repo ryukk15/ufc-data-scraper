@@ -1,158 +1,158 @@
 # OCTANT Style Clash Output Review
 
-Generated: 2026-05-16 23:18:59
+Generated: 2026-05-22 16:02:56
 
 ## Event
 
-- **Event Name:** UFC Fight Night: Allen vs Costa
-- **Event ID:** ufc_fight_night_allen_vs_costa_2026_05_16
+- **Event Name:** UFC Fight Night: Song vs Figueiredo
+- **Event ID:** ufc_fight_night_song_vs_figueiredo_2026_05_30
 - **Total Fights Scored:** 13
 
 ---
 
-## Arnold Allen vs Melquizael Costa
+## Song Yadong vs Deiveson Figueiredo
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_arnold_allen_melquizael_costa |
-| Style Clash Score | 3 / 10 |
+| Fight ID | ufc_fight_night_song_vs_figueiredo_2026_05_30_song_yadong_deiveson_figueiredo |
+| Style Clash Score | 5.5 / 10 |
+| Style Clash Label | HIGH CLASH |
+| Style Contrast Type | Pressure vs Counter |
+| Confidence | 7 / 10 |
+
+### Fighter Archetypes
+
+| Fighter | Primary Archetype | Secondary Archetype |
+|---|---|---|
+| Song Yadong | Pressure Boxer | MMA Generalist |
+| Deiveson Figueiredo | Counter Striker | Technical Boxer |
+
+### Style Reason
+
+Song's aggressive style contrasts sharply with Figueiredo's countering approach.
+
+---
+
+## Zhang Mingyang vs Alonzo Menifield
+
+| Field | Output |
+|---|---|
+| Fight ID | ufc_fight_night_song_vs_figueiro_2026_05_30_zhang_mingyang_alonzo_menifield |
+| Style Clash Score | 4 / 10 |
 | Style Clash Label | MODERATE CLASH |
-| Style Contrast Type | Unknown / Low Data |
+| Style Contrast Type | Balanced MMA vs Specialist |
 | Confidence | 5 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Arnold Allen | MMA Generalist | MMA Generalist |
-| Melquizael Costa | MMA Generalist | MMA Generalist |
+| Zhang Mingyang | MMA Generalist | MMA Generalist |
+| Alonzo Menifield | Power Puncher | MMA Generalist |
 
 ### Style Reason
 
-Both fighters exhibit general MMA styles with no clear divergence.
+MMA Generalist against a Power Puncher shows moderate stylistic contrast.
 
 ---
 
-## Dooho Choi vs Daniel Santos
+## Sergei Pavlovich vs Tallison Teixeira
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_dooho_choi_daniel_santos |
-| Style Clash Score | 4 / 10 |
-| Style Clash Label | MODERATE CLASH |
-| Style Contrast Type | Striker vs Striker |
+| Fight ID | ufc_fight_night_song_vs_figueiredo_2026_05_30_sergei_pavlovich_tallison_teixeira |
+| Style Clash Score | 6 / 10 |
+| Style Clash Label | HIGH CLASH |
+| Style Contrast Type | Striker vs Grappler |
 | Confidence | 6 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Dooho Choi | Technical Boxer | Volume Striker |
-| Daniel Santos | Pressure Boxer | MMA Generalist |
+| Sergei Pavlovich | Power Puncher | Athletic Explosive Fighter |
+| Tallison Teixeira | MMA Generalist | Unknown / Low Data |
 
 ### Style Reason
 
-Both fighters are strikers but have differing approaches; Choi leverages technicality and volume while Santos applies pressure.
+Pavlovich is a Power Puncher contrast against Teixeira's more generalized MMA approach.
 
 ---
 
-## Malcolm Wellmaker vs Juan Diaz
+## Kai Asakura vs Cameron Smotherman
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_malcolm_wellmaker_juan_diaz |
-| Style Clash Score | 4 / 10 |
-| Style Clash Label | MODERATE CLASH |
-| Style Contrast Type | Boxer vs Unknown |
+| Fight ID | ufc_fight_night_song_vs_figueiredo_2026_05_30_kai_asakura_cameron_smotherman |
+| Style Clash Score | 5.5 / 10 |
+| Style Clash Label | HIGH CLASH |
+| Style Contrast Type | Technical Striker vs Chaos Pressure |
 | Confidence | 6 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Malcolm Wellmaker | Technical Boxer | Volume Striker |
-| Juan Diaz | MMA Generalist | Unknown / Low Data |
+| Kai Asakura | Technical Boxer | Volume Striker |
+| Cameron Smotherman | MMA Generalist | Unknown / Low Data |
 
 ### Style Reason
 
-Wellmaker's boxing style contrasts with Diaz's unclear approach.
+Asakura's precision striking contrasts with Smotherman's less defined style.
 
 ---
 
-## Modestas Bukauskas vs Christian Edwards
+## Muslim Salikhov vs Jake Matthews
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_modestas_bukauskas_christian_edwards |
-| Style Clash Score | 2.5 / 10 |
-| Style Clash Label | LOW CLASH |
-| Style Contrast Type | Unknown / Low Data |
-| Confidence | 5 / 10 |
+| Fight ID | ufc_fight_night_song_vs_figueiro_2026_05_30_muslim_salikhov_jake_matthews |
+| Style Clash Score | 6 / 10 |
+| Style Clash Label | HIGH CLASH |
+| Style Contrast Type | Striker vs Grappler |
+| Confidence | 7 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Modestas Bukauskas | MMA Generalist | Unknown / Low Data |
-| Christian Edwards | MMA Generalist | Unknown / Low Data |
+| Muslim Salikhov | Kickboxer | MMA Generalist |
+| Jake Matthews | Control Grappler | MMA Generalist |
 
 ### Style Reason
 
-Both fighters are not well-defined in style, leading to moderate contrast.
+Salikhov's striking contrasts with Matthews' grappling focus.
 
 ---
 
-## Timmy Cuamba vs Benardo Sopaj
+## Alex Perez vs Sumudaerji
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_timmy_cuamba_benardo_sopaj |
-| Style Clash Score | 3 / 10 |
-| Style Clash Label | MODERATE CLASH |
-| Style Contrast Type | Unknown / Low Data |
-| Confidence | 5 / 10 |
+| Fight ID | ufc_fight_night_song_vs_figueiredo_2026_05_30_alex_perez_sumudaerji |
+| Style Clash Score | 6 / 10 |
+| Style Clash Label | HIGH CLASH |
+| Style Contrast Type | Striker vs Grappler |
+| Confidence | 7 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Timmy Cuamba | MMA Generalist | Unknown / Low Data |
-| Benardo Sopaj | MMA Generalist | Unknown / Low Data |
+| Alex Perez | Control Grappler | Submission Hunter |
+| Sumudaerji | Technical Boxer | Volume Striker |
 
 ### Style Reason
 
-Both fighters are largely unknown, leading to a moderate clash due to potential stylistic differences.
+Perez's grappling contrasts with Sumudaerji's striking focus.
 
 ---
 
-## Nikolay Veretennikov vs Khaos Williams
+## Yi Sak Lee vs Luis Dias de Assis
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_nikolay_veretennikov_khaos_williams |
-| Style Clash Score | 3 / 10 |
-| Style Clash Label | MODERATE CLASH |
-| Style Contrast Type | Unknown / Low Data |
-| Confidence | 5 / 10 |
-
-### Fighter Archetypes
-
-| Fighter | Primary Archetype | Secondary Archetype |
-|---|---|---|
-| Nikolay Veretennikov | MMA Generalist | Unknown / Low Data |
-| Khaos Williams | Pressure Boxer | Unknown / Low Data |
-
-### Style Reason
-
-Limited data for Veretennikov contrasts with Williams' clear pressure approach.
-
----
-
-## Tuco Tokkos vs Ivan Erslan
-
-| Field | Output |
-|---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_tuco_tokkos_ivan_erslan |
+| Fight ID | ufc_fight_night_song_vs_figueiredo_2026_05_30_yi_sak_lee_luis_dias_de_assis |
 | Style Clash Score | 2 / 10 |
 | Style Clash Label | LOW CLASH |
 | Style Contrast Type | Unknown / Low Data |
@@ -162,20 +162,20 @@ Limited data for Veretennikov contrasts with Williams' clear pressure approach.
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Tuco Tokkos | MMA Generalist | Unknown / Low Data |
-| Ivan Erslan | MMA Generalist | Unknown / Low Data |
+| Yi Sak Lee | MMA Generalist | MMA Generalist |
+| Luis Dias de Assis | MMA Generalist | MMA Generalist |
 
 ### Style Reason
 
-Both fighters' styles are unclear and do not exhibit significant contrast.
+Fighters are not clearly defined in terms of distinctive styles.
 
 ---
 
-## Tommy Gantt vs Artur Minev
+## Ding Meng vs José Henrique
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_tommy_gantt_artur_minev |
+| Fight ID | ufc_fight_night_song_vs_figueiredo_2026_05_30_ding_meng_jose_henrique |
 | Style Clash Score | 2.5 / 10 |
 | Style Clash Label | LOW CLASH |
 | Style Contrast Type | Unknown / Low Data |
@@ -185,66 +185,43 @@ Both fighters' styles are unclear and do not exhibit significant contrast.
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Tommy Gantt | MMA Generalist | MMA Generalist |
-| Artur Minev | MMA Generalist | MMA Generalist |
+| Ding Meng | MMA Generalist | Unknown / Low Data |
+| José Henrique | MMA Generalist | Unknown / Low Data |
 
 ### Style Reason
 
-Both fighters are not clearly defined in archetypes.
+Both fighters' styles are unclear and broadly generalist.
 
 ---
 
-## Ketlen Vieira vs Jacqueline Cavalcanti
+## Aoriqileng vs Cody Haddon
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_ketlen_vieira_jacqueline_cavalcanti |
-| Style Clash Score | 5.5 / 10 |
-| Style Clash Label | HIGH CLASH |
-| Style Contrast Type | Striker vs Grappler |
-| Confidence | 6 / 10 |
+| Fight ID | ufc_fight_night_song_vs_figueiro_2026_05_30_aoriqileng_cody_haddon |
+| Style Clash Score | 3 / 10 |
+| Style Clash Label | MODERATE CLASH |
+| Style Contrast Type | Unknown / Low Data |
+| Confidence | 5 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Ketlen Vieira | Control Grappler | Submission Hunter |
-| Jacqueline Cavalcanti | MMA Generalist | Unknown / Low Data |
+| Aoriqileng | MMA Generalist | MMA Generalist |
+| Cody Haddon | MMA Generalist | MMA Generalist |
 
 ### Style Reason
 
-Vieira's grappling-heavy approach contrasts with Cavalcanti's undefined striking style.
+Limited data on fighting styles results in moderate contrast.
 
 ---
 
-## Cody Brundage vs Andre Petroski
+## Rei Tsuruya vs Jesus Aguilar
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_cody_brundage_andre_petroski |
-| Style Clash Score | 5.5 / 10 |
-| Style Clash Label | HIGH CLASH |
-| Style Contrast Type | Striker vs Grappler |
-| Confidence | 6 / 10 |
-
-### Fighter Archetypes
-
-| Fighter | Primary Archetype | Secondary Archetype |
-|---|---|---|
-| Cody Brundage | MMA Generalist | Unknown / Low Data |
-| Andre Petroski | Control Grappler | Wrestling Pressure |
-
-### Style Reason
-
-Brundage's general striking style contrasts with Petroski's grappling focus.
-
----
-
-## Alice Ardelean vs Polyana Viana
-
-| Field | Output |
-|---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_alice_ardelean_polyana_viana |
+| Fight ID | ufc_fight_night_song_vs_figueiredo_2026_05_30_rei_tsuruya_jesus_aguilar |
 | Style Clash Score | 2.5 / 10 |
 | Style Clash Label | LOW CLASH |
 | Style Contrast Type | Unknown / Low Data |
@@ -254,43 +231,43 @@ Brundage's general striking style contrasts with Petroski's grappling focus.
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Alice Ardelean | MMA Generalist | Unknown / Low Data |
-| Polyana Viana | MMA Generalist | Unknown / Low Data |
+| Rei Tsuruya | MMA Generalist | MMA Generalist |
+| Jesus Aguilar | MMA Generalist | MMA Generalist |
 
 ### Style Reason
 
-Both fighters have unclear styles, leading to a low clash score.
+Limited data on both fighters' styles.
 
 ---
 
-## Daniel Barez vs Luis Gurule
+## Angela Hill vs Jingnan Xiong
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_daniel_barez_luis_gurule |
-| Style Clash Score | 2.5 / 10 |
-| Style Clash Label | LOW CLASH |
-| Style Contrast Type | Unknown / Low Data |
+| Fight ID | ufc_fight_night_song_vs_figueiredo_2026_05_30_angela_hill_jingnan_xiong |
+| Style Clash Score | 4 / 10 |
+| Style Clash Label | MODERATE CLASH |
+| Style Contrast Type | Balanced MMA vs Specialist |
 | Confidence | 5 / 10 |
 
 ### Fighter Archetypes
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Daniel Barez | MMA Generalist | Unknown / Low Data |
-| Luis Gurule | MMA Generalist | Unknown / Low Data |
+| Angela Hill | MMA Generalist | Volume Striker |
+| Jingnan Xiong | MMA Generalist | Control Grappler |
 
 ### Style Reason
 
-Both fighters are not well defined, suggesting similar generalist styles.
+Angela Hill's striking contrasts with Jingnan Xiong's grappling approach.
 
 ---
 
-## Shauna Bannon vs Nicolle Caliari
+## Zhu Kangjie vs Ramon Taveras
 
 | Field | Output |
 |---|---|
-| Fight ID | ufc_fight_night_allen_vs_costa_2026_05_16_shauna_bannon_nicolle_caliari |
+| Fight ID | ufc_fight_night_song_vs_figueiredo_2026_05_30_zhu_kangjie_ramon_taveras |
 | Style Clash Score | 3 / 10 |
 | Style Clash Label | LOW CLASH |
 | Style Contrast Type | Unknown / Low Data |
@@ -300,11 +277,34 @@ Both fighters are not well defined, suggesting similar generalist styles.
 
 | Fighter | Primary Archetype | Secondary Archetype |
 |---|---|---|
-| Shauna Bannon | MMA Generalist | Unknown / Low Data |
-| Nicolle Caliari | MMA Generalist | Unknown / Low Data |
+| Zhu Kangjie | MMA Generalist | Unknown / Low Data |
+| Ramon Taveras | MMA Generalist | Unknown / Low Data |
 
 ### Style Reason
 
-Both fighters are recognized as generalists with unclear distinct styles.
+Both fighters are broadly categorized with unclear styles.
+
+---
+
+## Loma Lookboonmee vs Jaqueline Amorim
+
+| Field | Output |
+|---|---|
+| Fight ID | ufc_fight_night_song_vs_figueiredo_2026_05_30_loma_lookboonmee_jaqueline_amorim |
+| Style Clash Score | 6 / 10 |
+| Style Clash Label | HIGH CLASH |
+| Style Contrast Type | Striker vs Grappler |
+| Confidence | 6 / 10 |
+
+### Fighter Archetypes
+
+| Fighter | Primary Archetype | Secondary Archetype |
+|---|---|---|
+| Loma Lookboonmee | Technical Boxer | MMA Generalist |
+| Jaqueline Amorim | Submission Hunter | MMA Generalist |
+
+### Style Reason
+
+Loma is primarily a striker, while Jaqueline focuses on grappling and submissions.
 
 ---
