@@ -111,16 +111,128 @@ function isGlobalResearchSectionHeading(line) {
 function normalizeFightKey(fight) {
   const { fighterA, fighterB } = splitFightName(fight);
   return [fighterA, fighterB]
-    .map((name) =>
-      name
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, " ")
-        .trim(),
-    )
+    .map(normalizePersonKey)
     .sort()
     .join(" vs ");
+}
+
+function normalizePersonKey(name) {
+  return String(name || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .sort()
+    .join(" ");
+}
+
+function normalizeBookKey(value) {
+  return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+function isUsableOdds(value) {
+  const text = String(value || "").trim().toUpperCase();
+  return Boolean(text) && text !== "TBD" && text !== "N/A" && text !== "NO ODDS" && text !== "-100000";
+}
+
+async function loadSportsbookLines(env) {
+  const oddsPath = env.RESEARCH_ODDS_JSON_PATH;
+  if (!oddsPath) {
+    log("[WARN] RESEARCH_ODDS_JSON_PATH not set. Oracle payloads will not include sportsbook odds.");
+    return [];
+  }
+
+  const resolvedOddsPath = path.isAbsolute(oddsPath)
+    ? oddsPath
+    : path.resolve(SCRAPER_ROOT, oddsPath);
+
+  try {
+    const raw = await fs.readFile(resolvedOddsPath, "utf-8");
+    const parsed = JSON.parse(raw);
+    const lines = Array.isArray(parsed.lines) ? parsed.lines : [];
+    log(`[OK] Sportsbook odds context loaded: ${lines.length} rows`);
+    return lines;
+  } catch (error) {
+    log(`[WARN] Sportsbook odds context could not be loaded: ${error.message}`);
+    return [];
+  }
+}
+
+function sportsbookLineMatchesFight(line, fight) {
+  if (!line || typeof line !== "object") return false;
+  const fightKey = normalizeFightKey(fight);
+
+  if (line.fightName && normalizeFightKey(line.fightName) === fightKey) {
+    return true;
+  }
+
+  const { fighterA, fighterB } = splitFightName(fight);
+  const requested = [normalizePersonKey(fighterA), normalizePersonKey(fighterB)].sort().join(" vs ");
+  const linePair = [normalizePersonKey(line.fighterName), normalizePersonKey(line.opponentName)].sort().join(" vs ");
+  return requested === linePair;
+}
+
+function compactSportsbookLine(line) {
+  return {
+    sportsbook: line.sportsbook || "",
+    marketType: line.marketType || "h2h",
+    fighterName: line.fighterName || "",
+    opponentName: line.opponentName || "",
+    odds: line.odds || "TBD",
+    fightName: line.fightName || "",
+    eventName: line.eventName || "",
+    eventId: line.eventId || "",
+    fightId: line.fightId || "",
+    matchStatus: line.matchStatus || "",
+    lastUpdated: line.lastUpdated || "",
+    source: line.source || "sportsbook_odds_hub.xlsx",
+  };
+}
+
+function getSportsbookLinesForFight(allLines, fight) {
+  const bookPriority = new Map([
+    ["draftkings", 0],
+    ["fanduel", 1],
+    ["bet365", 2],
+  ]);
+
+  const matchedLines = allLines
+    .filter((line) => sportsbookLineMatchesFight(line, fight))
+    .map(compactSportsbookLine)
+    .sort((a, b) => {
+      const aPriority = bookPriority.get(normalizeBookKey(a.sportsbook)) ?? 50;
+      const bPriority = bookPriority.get(normalizeBookKey(b.sportsbook)) ?? 50;
+      if (aPriority !== bPriority) return aPriority - bPriority;
+      if (a.fighterName !== b.fighterName) return a.fighterName.localeCompare(b.fighterName);
+      return a.sportsbook.localeCompare(b.sportsbook);
+    });
+
+  const pricedLines = matchedLines.filter((line) => isUsableOdds(line.odds));
+  return (pricedLines.length ? pricedLines : matchedLines).slice(0, 24);
+}
+
+function buildMarketContext(sportsbookLines) {
+  const usableLines = sportsbookLines.filter((line) => isUsableOdds(line.odds));
+  const availableBooks = [...new Set(sportsbookLines.map((line) => line.sportsbook).filter(Boolean))];
+  const pricedBooks = [...new Set(usableLines.map((line) => line.sportsbook).filter(Boolean))];
+  const preferredLine =
+    usableLines.find((line) => normalizeBookKey(line.sportsbook) === "draftkings")
+    || usableLines.find((line) => normalizeBookKey(line.sportsbook) === "fanduel")
+    || usableLines[0]
+    || null;
+
+  return {
+    source: "sportsbook_odds_hub.xlsx",
+    preferredSportsbookOrder: ["DraftKings", "FanDuel", "Bet365"],
+    availableBooks,
+    pricedBooks,
+    lineCount: sportsbookLines.length,
+    pricedLineCount: usableLines.length,
+    preferredLine,
+  };
 }
 
 function parseFightSections(markdownText) {
@@ -171,6 +283,7 @@ function parseFightSections(markdownText) {
   }
 
   flush();
+
   return [...sectionsByKey.values()];
 }
 
@@ -269,7 +382,7 @@ function normalizeAiResult(value, fallbackEvent, fallbackFight) {
   };
 }
 
-function buildPayload(event, fight, externalResearchText) {
+function buildPayload(event, fight, externalResearchText, sportsbookLines = []) {
   const { fighterA, fighterB } = splitFightName(fight);
   return {
     event,
@@ -289,8 +402,8 @@ function buildPayload(event, fight, externalResearchText) {
         outcomeProfile: {},
         lastFiveFights: [],
       },
-      market: {},
-      sportsbookLines: [],
+      market: buildMarketContext(sportsbookLines),
+      sportsbookLines,
     },
     externalResearchText,
   };
@@ -410,6 +523,7 @@ async function main() {
 
   const event = env.RESEARCH_EVENT_NAME || inferEventName(markdownText, resolvedResearchPath);
   const sections = parseFightSections(markdownText);
+  const allSportsbookLines = await loadSportsbookLines(env);
   log(`[2] Event: ${event}`);
   log(`[OK] Fight sections found: ${sections.length}`);
 
@@ -423,8 +537,10 @@ async function main() {
   const fights = [];
 
   for (const [index, section] of sections.entries()) {
-    const payload = buildPayload(event, section.fight, section.externalResearchText);
+    const sportsbookLines = getSportsbookLinesForFight(allSportsbookLines, section.fight);
+    const payload = buildPayload(event, section.fight, section.externalResearchText, sportsbookLines);
     log(`[${index + 1}/${sections.length}] Sending to n8n: ${section.fight}`);
+    log(`  sportsbook lines attached: ${sportsbookLines.length}`);
 
     try {
       const n8n = await postToN8n(webhookUrl, payload);

@@ -16,15 +16,120 @@ Then paste the markdown notes and type END on its own line.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 
+try:
+    from openpyxl import load_workbook
+except ImportError:  # pragma: no cover - handled with a clear terminal warning.
+    load_workbook = None
+
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 INPUT_DIR = PROJECT_ROOT / "output" / "research-ai-input"
 ACTIVE_INPUT_PATH = INPUT_DIR / "latest_research_notes.md"
+ODDS_WORKBOOK_PATH = PROJECT_ROOT / "output" / "sportsbook_odds_hub.xlsx"
+ACTIVE_ODDS_CONTEXT_PATH = INPUT_DIR / "latest_sportsbook_lines.json"
+
+
+def stringify(value: object) -> str:
+    """Convert spreadsheet values into clean strings for JSON context."""
+    if value is None:
+        return ""
+    return str(value).strip()
+
+
+def normalize_odds(value: object) -> str:
+    """Keep American odds readable while preserving TBD/no-odds markers."""
+    text = stringify(value)
+    if not text:
+        return "TBD"
+
+    try:
+        number = int(float(text))
+    except ValueError:
+        return text
+
+    if number == -100000:
+        return "-100000"
+    if number > 0:
+        return f"+{number}"
+    return str(number)
+
+
+def build_sportsbook_context() -> list[dict[str, str]]:
+    """Flatten sportsbook_odds_hub.xlsx into per-fighter line rows for Oracle."""
+    if not ODDS_WORKBOOK_PATH.exists():
+        print(f"[WARN] Sportsbook odds workbook not found: {ODDS_WORKBOOK_PATH.relative_to(PROJECT_ROOT)}")
+        return []
+
+    if load_workbook is None:
+        print("[WARN] openpyxl is not installed, so sportsbook odds context was skipped.")
+        return []
+
+    workbook = load_workbook(ODDS_WORKBOOK_PATH, data_only=True, read_only=True)
+    lines: list[dict[str, str]] = []
+
+    for sheet_name in workbook.sheetnames:
+        worksheet = workbook[sheet_name]
+        rows = worksheet.iter_rows(values_only=True)
+        headers = [stringify(header) for header in next(rows, ())]
+
+        for values in rows:
+            row = {headers[index]: values[index] for index in range(min(len(headers), len(values))) if headers[index]}
+            if not row:
+                continue
+
+            shared = {
+                "sheet": sheet_name,
+                "eventId": stringify(row.get("event_id")),
+                "eventName": stringify(row.get("event_name")),
+                "fightId": stringify(row.get("fight_id")),
+                "fightName": stringify(row.get("fight_name")),
+                "commenceTime": stringify(row.get("commence_time")),
+                "sportsbook": stringify(row.get("sportsbook")),
+                "marketType": stringify(row.get("market_type")),
+                "apiEventId": stringify(row.get("api_event_id")),
+                "matchStatus": stringify(row.get("match_status")),
+                "lastUpdated": stringify(row.get("last_updated")),
+                "source": "sportsbook_odds_hub.xlsx",
+            }
+
+            fighter_a = stringify(row.get("fighter_a"))
+            fighter_b = stringify(row.get("fighter_b"))
+            if not fighter_a or not fighter_b:
+                continue
+
+            lines.append({
+                **shared,
+                "fighterName": fighter_a,
+                "opponentName": fighter_b,
+                "odds": normalize_odds(row.get("fighter_a_odds")),
+            })
+            lines.append({
+                **shared,
+                "fighterName": fighter_b,
+                "opponentName": fighter_a,
+                "odds": normalize_odds(row.get("fighter_b_odds")),
+            })
+
+    return lines
+
+
+def write_sportsbook_context() -> None:
+    """Save the latest sportsbook context for the Node Oracle sender."""
+    lines = build_sportsbook_context()
+    payload = {
+        "sourceWorkbook": "output/sportsbook_odds_hub.xlsx",
+        "lineCount": len(lines),
+        "lines": lines,
+    }
+    ACTIVE_ODDS_CONTEXT_PATH.write_text(f"{json.dumps(payload, indent=2)}\n", encoding="utf-8")
+    print(f"[OK] Sportsbook odds context saved: {ACTIVE_ODDS_CONTEXT_PATH.relative_to(PROJECT_ROOT)}")
+    print(f"[OK] Sportsbook odds context rows: {len(lines)}")
 
 
 def read_interactive_markdown() -> str:
@@ -97,9 +202,11 @@ def main() -> int:
     INPUT_DIR.mkdir(parents=True, exist_ok=True)
     ACTIVE_INPUT_PATH.write_text(f"{markdown}\n", encoding="utf-8")
     print(f"[OK] Research markdown saved: {ACTIVE_INPUT_PATH.relative_to(PROJECT_ROOT)}")
+    write_sportsbook_context()
 
     env = os.environ.copy()
     env["EVENT_RESEARCH_MD_PATH"] = str(ACTIVE_INPUT_PATH.relative_to(PROJECT_ROOT))
+    env["RESEARCH_ODDS_JSON_PATH"] = str(ACTIVE_ODDS_CONTEXT_PATH.relative_to(PROJECT_ROOT))
     if args.event:
         env["RESEARCH_EVENT_NAME"] = args.event
 
