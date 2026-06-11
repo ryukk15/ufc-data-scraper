@@ -85,7 +85,11 @@ def post_to_extractor(text: str, event: str) -> dict:
     request = urllib.request.Request(
         webhook_url(),
         data=payload,
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": "octant-fight-intel/1.0",
+            "Accept": "application/json",
+        },
         method="POST",
     )
 
