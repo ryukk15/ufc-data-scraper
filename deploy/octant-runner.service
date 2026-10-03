@@ -1,0 +1,17 @@
+[Unit]
+Description=OCTANT admin job runner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ryuk
+WorkingDirectory=/home/ryuk/belfry/ufc-stat-scraper
+EnvironmentFile=/home/ryuk/belfry/ufc-stat-scraper/.env
+ExecStart=/home/ryuk/belfry/ufc-stat-scraper/.venv/bin/python script_runner_server.py
+Restart=on-failure
+RestartSec=5
+KillMode=control-group
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

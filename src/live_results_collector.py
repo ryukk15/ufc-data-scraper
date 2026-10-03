@@ -18,12 +18,14 @@ Run scraper.py first, then run this script.
 """
 
 import json
+import sys
 import re
 import socket
 import unicodedata
 from datetime import datetime
 from html import unescape
 from pathlib import Path
+from pipeline_io import atomic_workbook_save
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -598,7 +600,7 @@ def main():
 
     if not WORKBOOK_FILE.exists():
         print(f"Error: {WORKBOOK_FILE} not found. Run scraper.py first.")
-        return
+        return 1
 
     print(f"Loading {WORKBOOK_FILE} ...")
     workbook = load_workbook(WORKBOOK_FILE)
@@ -611,7 +613,7 @@ def main():
 
     if not event_rows:
         print("No events found. Run scraper.py first.")
-        return
+        return 1
 
     print(f"  Found {len(event_rows)} event(s) and {len(fight_rows)} fight(s).\n")
 
@@ -692,7 +694,7 @@ def main():
     print("Writing 'fight_results' sheet ...")
     add_or_replace_sheet(workbook, "fight_results", FIGHT_RESULTS_COLUMNS, fight_results_rows)
 
-    workbook.save(WORKBOOK_FILE)
+    atomic_workbook_save(workbook, WORKBOOK_FILE)
 
     print(
         f"\nDone. {len(event_status_rows)} event_status row(s), "
@@ -701,6 +703,8 @@ def main():
     )
     print(f"Saved to {WORKBOOK_FILE}")
 
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

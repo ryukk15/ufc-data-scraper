@@ -13,6 +13,8 @@ Flow:
 """
 
 import json
+import os
+from zoneinfo import ZoneInfo
 import sys
 import time
 from datetime import date, datetime
@@ -27,7 +29,7 @@ import requests
 
 PROJECT_ROOT        = Path(__file__).resolve().parent.parent
 OCTANT_HUB          = PROJECT_ROOT / "output" / "octant_data_hub.xlsx"
-WEBHOOK_URL         = "http://localhost:5678/webhook/fight-analysis"
+WEBHOOK_URL         = os.environ.get("N8N_STYLE_CLASH_WEBHOOK_URL", "http://localhost:5678/webhook/fight-analysis")
 N8N_TIMEOUT_SECONDS = 90
 AI_REQUEST_DELAY_SECONDS = 2
 
@@ -195,7 +197,7 @@ if status_rows:
 
 # Priority 2: next upcoming event by date
 if not selected_event:
-    today = date.today()
+    today = datetime.now(ZoneInfo("America/New_York")).date()
     upcoming = []
     for ev in events_rows:
         event_date_raw = ev.get("event_date")

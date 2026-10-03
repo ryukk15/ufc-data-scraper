@@ -1,0 +1,14 @@
+[Unit]
+Description=OCTANT scheduled card and odds refresh
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ryuk
+WorkingDirectory=/home/ryuk/belfry/ufc-stat-scraper
+EnvironmentFile=/home/ryuk/belfry/ufc-stat-scraper/.env
+ExecStart=/home/ryuk/belfry/ufc-stat-scraper/.venv/bin/python run_automatic_updates.py
+TimeoutStartSec=35min
+KillMode=control-group
+UMask=0077

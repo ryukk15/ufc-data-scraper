@@ -21,17 +21,8 @@ def main() -> int:
     print("=" * 72)
     print("[RUN] Grade active research angles against final event results")
 
-    result = subprocess.run(
-        ["node", str(PROJECT_ROOT / "oracle" / "report-research-grades.js")],
-        cwd=PROJECT_ROOT,
-        check=False,
-    )
-
-    if result.returncode != 0:
-        print("\n[ERROR] OCTANT research results report failed.")
-        return result.returncode
-
-    print("\n[OK] OCTANT research results report complete.")
+    from event_reports import refresh_reports
+    print(f"[OK] Updated {refresh_reports()} persisted event reports.")
     return 0
 
 

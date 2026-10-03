@@ -16,12 +16,14 @@ odds columns show "TBD" and match_status explains why.
 """
 
 import json
+import sys
 import re
 import unicodedata
 import os
 from difflib import SequenceMatcher
 from datetime import datetime, timezone
 from pathlib import Path
+from pipeline_io import atomic_workbook_save
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
@@ -916,7 +918,7 @@ def append_odds_history(matched_odds, fights, events_by_id, last_updated):
     set_history_column_widths(sheet)
     sheet.freeze_panes = "A2"
     sheet.auto_filter.ref = sheet.dimensions
-    workbook.save(ODDS_CHART_HUB)
+    atomic_workbook_save(workbook, ODDS_CHART_HUB)
 
     print(f"\nWriting {ODDS_CHART_HUB.name} ...")
     print(f"  Odds history workbook updated: {ODDS_CHART_HUB}")
@@ -1006,7 +1008,7 @@ def write_best_odds_to_hub(matched_odds, fights, last_updated):
     for row in rows:
         ws.append([row.get(c, "") for c in cols])
 
-    wb.save(OCTANT_HUB)
+    atomic_workbook_save(wb, OCTANT_HUB)
     print(f"  Updated dk_moneyline in {OCTANT_HUB.name} — {len(rows)} fights with DK odds")
 
 
@@ -1037,7 +1039,7 @@ def main():
 
     api_key = load_api_key()
     if not api_key:
-        return
+        return 1
 
     # ------------------------------------------------------------------
     # Step 1 — Load UFC source data
@@ -1047,7 +1049,7 @@ def main():
 
     if not events_by_id or not fights:
         print("No events or fights found. Run scraper.py first.")
-        return
+        return 1
 
     # Group fights by event_id
     fights_by_event = {}
@@ -1066,7 +1068,7 @@ def main():
 
     if api_data is None:
         print("No data returned. Check the error above.")
-        return
+        return 1
 
     print(f"  MMA events returned by API: {len(api_data)}")
     log_credits(resp_headers)
@@ -1143,7 +1145,7 @@ def main():
             else:
                 print(f"  [{sheet_name}] {count} fight(s) — {status_str}")
 
-    workbook.save(ODDS_HUB)
+    atomic_workbook_save(workbook, ODDS_HUB)
 
     print(f"\nLatest odds workbook updated: {ODDS_HUB}")
     print(f"Done. {len(sheets_created)} sheet(s) written to {ODDS_HUB.name}")
@@ -1160,6 +1162,8 @@ def main():
     print(f"\nSyncing DK odds into {OCTANT_HUB.name} ...")
     write_best_odds_to_hub(matched_odds, fights, last_updated)
 
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

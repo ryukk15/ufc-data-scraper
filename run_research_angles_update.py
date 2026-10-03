@@ -21,6 +21,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from runner_state import workbook_rows
 
 try:
     from openpyxl import load_workbook
@@ -188,6 +189,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Generate OCTANT research angles from markdown notes.")
     parser.add_argument("--markdown-file", help="Optional path to a markdown file to use instead of paste input.")
     parser.add_argument("--event", help="Optional event name override, for example 'UFC Fight Night: Song vs. Figueiredo'.")
+    parser.add_argument("--event-id", help="Stable event ID selected in Admin Ops.")
     args = parser.parse_args()
 
     print("=" * 72)
@@ -199,6 +201,17 @@ def main() -> int:
         print("[ERROR] No markdown text was provided.")
         return 1
 
+    expected_fights = []
+    if args.event_id:
+        event = next((row for row in workbook_rows("events") if row.get("event_id") == args.event_id), None)
+        if not event:
+            print("[ERROR] Selected event was not found. Refresh card data first.")
+            return 1
+        args.event = event["event_name"]
+        expected_fights = [f'{row.get("fighter_a", "")} vs {row.get("fighter_b", "")}' for row in workbook_rows("fights") if row.get("event_id") == args.event_id]
+        if not expected_fights:
+            print("[ERROR] Selected event has no collected fights. Refresh card data first.")
+            return 1
     INPUT_DIR.mkdir(parents=True, exist_ok=True)
     ACTIVE_INPUT_PATH.write_text(f"{markdown}\n", encoding="utf-8")
     print(f"[OK] Research markdown saved: {ACTIVE_INPUT_PATH.relative_to(PROJECT_ROOT)}")
@@ -209,6 +222,12 @@ def main() -> int:
     env["RESEARCH_ODDS_JSON_PATH"] = str(ACTIVE_ODDS_CONTEXT_PATH.relative_to(PROJECT_ROOT))
     if args.event:
         env["RESEARCH_EVENT_NAME"] = args.event
+    if args.event_id:
+        env["RESEARCH_EVENT_ID"] = args.event_id
+        env["RESEARCH_EXPECTED_FIGHTS"] = json.dumps(expected_fights)
+    manifest = INPUT_DIR / "generated_output_path.txt"
+    manifest.unlink(missing_ok=True)
+    env["RESEARCH_OUTPUT_MANIFEST"] = str(manifest)
 
     generate_ok = run_node_step(
         "Generate research angles JSON through n8n",
@@ -219,6 +238,7 @@ def main() -> int:
         print("[STOP] Research JSON was not published because generation failed.")
         return 1
 
+    env["RESEARCH_PUBLISH_SOURCE"] = manifest.read_text(encoding="utf8").strip()
     publish_ok = run_node_step(
         "Publish active research JSON for API",
         PROJECT_ROOT / "oracle" / "publish-research-api-result.js",

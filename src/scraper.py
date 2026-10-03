@@ -12,8 +12,10 @@ The shared fight_id column connects fights to odds and future props.
 """
 
 import re
+import sys
 import unicodedata
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from html import unescape
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -189,7 +191,7 @@ def timestamp_to_date(timestamp):
     if not timestamp:
         return ""
 
-    return datetime.fromtimestamp(int(timestamp)).strftime("%Y-%m-%d")
+    return datetime.fromtimestamp(int(timestamp), ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
 
 
 def timestamp_to_datetime_utc(timestamp):
@@ -243,7 +245,9 @@ def parse_upcoming_event_cards(events_html):
     """
     upcoming_start = events_html.find('id="events-list-upcoming"')
     past_start = events_html.find('id="events-list-past"')
-    upcoming_html = events_html[upcoming_start:past_start]
+    if upcoming_start < 0:
+        raise ValueError('UFC upcoming-events section was not found; existing data is preserved.')
+    upcoming_html = events_html[upcoming_start:past_start if past_start > upcoming_start else None]
 
     event_cards = []
     seen_urls = set()
@@ -582,7 +586,9 @@ def save_workbook(event_rows, fight_rows, output_file):
     add_sheet(workbook, "moneyline_odds", MONEYLINE_ODDS_COLUMNS, moneyline_odds_rows)
     add_sheet(workbook, "props", PROPS_COLUMNS, [])
 
-    workbook.save(output_file)
+    temporary = output_file.with_suffix(".tmp.xlsx")
+    workbook.save(temporary)
+    temporary.replace(output_file)
 
 
 def main():
@@ -596,6 +602,7 @@ def main():
         event_rows, fight_rows = scrape_ufc_events()
         save_workbook(event_rows, fight_rows, WORKBOOK_FILE)
         print(f"Saved {len(event_rows)} events and {len(fight_rows)} fights to {WORKBOOK_FILE}")
+        return 0
 
     except (HTTPError, URLError, TimeoutError, ValueError) as error:
         print(f"Scrape error: {error}")
@@ -604,6 +611,8 @@ def main():
     except Exception as error:
         print(f"Unexpected error: {error}")
 
+    return 1
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

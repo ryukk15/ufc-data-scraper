@@ -6,7 +6,7 @@ const path = require("node:path");
 const SCRAPER_ROOT = path.resolve(__dirname, "..");
 const OCTANT_ROOT = path.resolve(SCRAPER_ROOT, "..");
 const ENV_PATH = path.join(SCRAPER_ROOT, ".env");
-const OUTPUT_DIR = path.join(SCRAPER_ROOT, "output", "research-ai-result");
+const OUTPUT_DIR = process.env.RESEARCH_OUTPUT_DIR || path.join(SCRAPER_ROOT, "output", "research-ai-result");
 
 function log(message) {
   console.log(message);
@@ -71,6 +71,8 @@ function cleanFightTitle(value) {
 }
 
 function fightHeadingFromLine(line) {
+  const numbered = line.match(/^\s*\d+[.)]\s+([\p{L} .’'-]+(?:\([+-]\d+\))?\s+vs\.?\s+[\p{L} .’'-]+(?:\([+-]\d+\))?)\s*$/iu);
+  if (numbered) return cleanFightTitle(numbered[1]);
   const markdownHeading = line.match(/^#{2,4}\s+(.+?)\s*$/);
   if (markdownHeading && /\bvs\.?\b/i.test(markdownHeading[1])) {
     const heading = markdownHeading[1].trim();
@@ -370,14 +372,25 @@ function sanitizeResearchAngle(angle) {
 }
 
 function normalizeAiResult(value, fallbackEvent, fallbackFight) {
-  const raw = value && typeof value === "object" ? value : {};
-  const data = raw.data && typeof raw.data === "object" ? raw.data : raw;
+  let data = value;
+  for (let depth = 0; depth < 6; depth++) {
+    if (typeof data === "string") {
+      data = JSON.parse(data.replace(/^```(?:json)?\s*|\s*```$/g, ""));
+      continue;
+    }
+    if (Array.isArray(data)) { data = data[0]; continue; }
+    if (!data || typeof data !== "object") throw new Error("n8n returned no research object.");
+    if (data.researchAngles || data.topLean) break;
+    const wrapped = [data.data, data.output, data.result, data.json, data.payload].find(item => item !== undefined);
+    if (wrapped === undefined) break;
+    data = wrapped;
+  }
   return {
-    event: data.event || fallbackEvent,
-    fight: data.fight || fallbackFight,
-    topLean: data.topLean || undefined,
-    researchAngles: Array.isArray(data.researchAngles)
-      ? data.researchAngles.map(sanitizeResearchAngle)
+    event: data?.event || fallbackEvent,
+    fight: data?.fight || fallbackFight,
+    topLean: typeof data?.topLean?.title === "string" && data.topLean.title.trim() ? data.topLean : undefined,
+    researchAngles: Array.isArray(data?.researchAngles)
+      ? data.researchAngles.filter(angle => typeof angle?.title === "string" && angle.title.trim()).map(sanitizeResearchAngle)
       : [],
   };
 }
@@ -415,6 +428,7 @@ async function postToN8n(webhookUrl, payload) {
     headers: {
       "Content-Type": "application/json",
     },
+    signal: AbortSignal.timeout(120_000),
     body: JSON.stringify(payload),
   });
   const text = await response.text();
@@ -523,13 +537,23 @@ async function main() {
 
   const event = env.RESEARCH_EVENT_NAME || inferEventName(markdownText, resolvedResearchPath);
   const sections = parseFightSections(markdownText);
+  if (env.RESEARCH_EXPECTED_FIGHTS) {
+    const expected = JSON.parse(env.RESEARCH_EXPECTED_FIGHTS);
+    const identity = (fight) => cleanFightTitle(fight).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/\s+vs\.?\s+/i).map(name => name.match(/[a-z0-9]+/g)?.sort().join(" ") || "").sort().join(" vs ");
+    const unexpected = [];
+    for (const section of sections) {
+      const canonical = expected.find(fight => identity(fight) === identity(section.fight));
+      if (canonical) section.fight = canonical;
+      else unexpected.push(section);
+    }
+    if (unexpected.length) throw new Error(`Notes contain fights outside the selected card: ${unexpected.map((section) => section.fight).join(", ")}`);
+  }
   const allSportsbookLines = await loadSportsbookLines(env);
   log(`[2] Event: ${event}`);
   log(`[OK] Fight sections found: ${sections.length}`);
 
   if (!sections.length) {
-    log("[OK] No ### fight sections with 'vs' found. Nothing sent to n8n.");
-    return;
+    throw new Error("No fight headings found. Use headings such as ### Fighter A vs Fighter B. Existing research was not published.");
   }
 
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
@@ -543,7 +567,20 @@ async function main() {
     log(`  sportsbook lines attached: ${sportsbookLines.length}`);
 
     try {
-      const n8n = await postToN8n(webhookUrl, payload);
+      let n8n;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          n8n = await postToN8n(webhookUrl, payload);
+          if (!n8n.ok) throw new Error(`n8n failed with status ${n8n.status}`);
+          const checked = normalizeAiResult(n8n.body, event, section.fight);
+          if (!checked.researchAngles.length && !checked.topLean) throw new Error("n8n returned no usable research angles or top lean.");
+          break;
+        } catch (error) {
+          if (attempt === 3) throw error;
+          log(`  Retry ${attempt}/2: ${error.message}`);
+          await new Promise(resolve => setTimeout(resolve, 1000));
+        }
+      }
       log(`  n8n response status: ${n8n.status}`);
       if (!n8n.ok) {
         fights.push({
@@ -557,10 +594,12 @@ async function main() {
         continue;
       }
 
+      const aiResult = normalizeAiResult(n8n.body, event, section.fight);
+      if (!aiResult.researchAngles.length && !aiResult.topLean) throw new Error("n8n returned no usable research angles or top lean.");
       fights.push({
         fight: section.fight,
         externalResearchText: section.externalResearchText,
-        aiResult: normalizeAiResult(n8n.body, event, section.fight),
+        aiResult,
         status: "processed",
       });
     } catch (error) {
@@ -580,6 +619,7 @@ async function main() {
   const markdownPath = path.join(OUTPUT_DIR, `${outputBaseName}.md`);
   const output = {
     event,
+    eventId: env.RESEARCH_EVENT_ID || undefined,
     createdAt,
     sourceMarkdownPath: relativeResearchPath,
     fights,
@@ -590,7 +630,10 @@ async function main() {
 
   log(`[OK] JSON output: ${path.relative(OCTANT_ROOT, jsonPath)}`);
   log(`[OK] Markdown review: ${path.relative(OCTANT_ROOT, markdownPath)}`);
-  log(`[OK] Failed fights: ${fights.filter((fight) => fight.status === "error").length}`);
+  const failures = fights.filter((fight) => fight.status === "error").length;
+  log(`[OK] Failed fights: ${failures}`);
+  if (failures) throw new Error(`${failures} fight(s) failed. Review the archived output; active research was not replaced.`);
+  if (env.RESEARCH_OUTPUT_MANIFEST) await fs.writeFile(env.RESEARCH_OUTPUT_MANIFEST, jsonPath, "utf8");
 }
 
 main().catch((error) => {

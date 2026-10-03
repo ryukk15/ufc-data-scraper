@@ -222,7 +222,17 @@ def main() -> int:
     parser.add_argument("--text-file", help="Optional path to a text/markdown file instead of paste input.")
     parser.add_argument("--event", default="", help="Optional event name, e.g. 'UFC Freedom 250'.")
     parser.add_argument("--yes", action="store_true", help="Skip the confirm prompt and publish immediately.")
+    parser.add_argument("--event-id", default="", help="Stable event ID selected in Admin Ops.")
     args = parser.parse_args()
+    expected_fights = {}
+    if args.event_id:
+        from runner_state import workbook_rows, fight_key
+        event = next((row for row in workbook_rows("events") if row.get("event_id") == args.event_id), None)
+        if not event:
+            print("[ERROR] Selected event is unavailable. Refresh card data first.")
+            return 1
+        args.event = event["event_name"]
+        expected_fights = {fight_key(f'{row.get("fighter_a", "")} vs {row.get("fighter_b", "")}'): row["fight_id"] for row in workbook_rows("fights") if row.get("event_id") == args.event_id}
 
     print("=" * 72)
     print("OCTANT FIGHT INTEL UPDATE")
@@ -253,6 +263,14 @@ def main() -> int:
             print(f"  - {problem}")
         return 1
 
+    if args.event_id:
+        payload["event"] = {**(payload.get("event") or {}), "event_id": args.event_id, "event_name": args.event}
+        for fight in payload.get("fights", []):
+            key = fight_key(f'{fight.get("fighter_a", "")} vs {fight.get("fighter_b", "")}')
+            if key not in expected_fights:
+                print("[ERROR] Extracted matchup is outside the selected card. Nothing published.")
+                return 1
+            fight["fight_id"] = expected_fights[key]
     print_review(payload)
 
     if not args.yes and not confirm():
@@ -269,8 +287,11 @@ def main() -> int:
         **payload,
     }
 
-    archive_path.write_text(json.dumps(published, indent=2) + "\n", encoding="utf-8")
-    ACTIVE_JSON_PATH.write_text(json.dumps(published, indent=2) + "\n", encoding="utf-8")
+    from runner_state import atomic_json
+    atomic_json(archive_path, published)
+    atomic_json(ACTIVE_JSON_PATH, published)
+    if args.event_id:
+        atomic_json(OUTPUT_DIR / f"event-{args.event_id}.json", published)
 
     print(f"[OK] Archive saved: {archive_path.relative_to(PROJECT_ROOT)}")
     print(f"[OK] Active fight intel published: {ACTIVE_JSON_PATH.relative_to(PROJECT_ROOT)}")
